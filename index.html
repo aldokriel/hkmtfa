@@ -13,10 +13,9 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 var __c=null;try{__c=localStorage.getItem("hkmtfa_consent");}catch(e){}
 gtag("consent","default",{analytics_storage:__c==="granted"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
-gtag("js",new Date());
-dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});
+gtag("js",new Date());gtag("config","G-RC5HCKHFTP");
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MZQDCWV"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RC5HCKHFTP"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c8102e%22/%3E%20%20%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22/%3E%20%20%3Crect%20x%3D%2216%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-opacity%3D%22.8%22/%3E%3C/svg%3E">
@@ -171,7 +170,6 @@ h1.brand img{border-radius:8px;flex:none}
 </style>
 </head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5MZQDCWV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="wrap">
   <h1 class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c8102e%22/%3E%20%20%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22/%3E%20%20%3Crect%20x%3D%2216%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-opacity%3D%22.8%22/%3E%3C/svg%3E" alt="" width="34" height="34">HK Masters Track and Field</h1>
   <p class="lede">Our aim is to <b>promote masters athletics in Hong Kong</b>. This page is a planner and a collection of <b>masters track &amp; field meets</b> in Hong Kong, mainland China and around the world, so you can see what's coming up and plan your season week by week. <b>This is not an entry system</b>: to enter a competition, use the organiser's own website (tap a race name to open it).</p>
@@ -552,11 +550,11 @@ render();
   var bar=document.getElementById("cookieBar"), c=null;
   try{c=localStorage.getItem("hkmtfa_consent");}catch(e){}
   if(!c) bar.style.display="block";
-  function set(v){try{localStorage.setItem("hkmtfa_consent",v);}catch(e){} gtag("consent","update",{analytics_storage:v}); dataLayer.push({event:"consent_"+v}); bar.style.display="none";}
+  function set(v){try{localStorage.setItem("hkmtfa_consent",v);}catch(e){} gtag("consent","update",{analytics_storage:v}); bar.style.display="none";}
   document.getElementById("ckYes").onclick=function(){set("granted");};
   document.getElementById("ckNo").onclick=function(){set("denied");};
   // usage events (no personal data)
-  function ev(n,p){try{var o={event:n};for(var k in (p||{}))o[k]=p[k];dataLayer.push(o);}catch(e){}}
+  function ev(n,p){try{gtag("event",n,p||{});}catch(e){}}
   document.addEventListener("click",function(e){
     var b=e.target.closest(".st button"); if(b){ev("race_status",{race_id:b.dataset.id,status:b.dataset.s});return;}
     var a=e.target.closest("a.rlink"); if(a){ev("race_link",{race:(a.textContent||"").replace(" ↗","").trim().slice(0,80),link_url:a.href});return;}
