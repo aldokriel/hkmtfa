@@ -26,10 +26,11 @@ s = re.sub(r'<p class="foot">List updated ([^.]*)\. ', r'<p class="foot">List up
 lines = s.split('\n'); lines[1] = re.sub(r'<html[^>]*>', '<html lang="en">', lines[1]); s = '\n'.join(lines)
 
 # disclaimer wording once analytics is on
+s = s.replace('<div class="disclaimer" data-i18n="disc">', '<div class="disclaimer" data-i18n="disc_ga">', 1)
 s = s.replace("<b>Disclaimer:</b> This site does not store your data. Any races you mark stay only in your own browser on your own device; nothing is sent to us.",
               "<b>Disclaimer:</b> We don't collect any personal data. Any races you mark stay only in your own browser on your own device. If you accept cookies, anonymous usage statistics are collected with Google Analytics.", 1)
 
-head = f'''<meta property="og:title" content="Hong Kong Masters Track and Field">
+head = f'''<meta property="og:title" content="HONG KONG Track &amp; Field">
 <meta property="og:description" content="Promoting masters athletics in Hong Kong. A planner and collection of masters track and field meets in Hong Kong, mainland China and around the world. Not an entry system.">
 <meta property="og:image" content="{SITE}apple-touch-icon.png">
 <meta property="og:url" content="{SITE}">
@@ -46,9 +47,9 @@ s = s.replace('<link rel="icon" href="favicon.ico"', head + '<link rel="icon" hr
 
 banner = '''<div id="cookieBar" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:720px;margin:0 auto;background:#16181d;color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25)">
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px">We use cookies for anonymous usage statistics (Google Analytics) to see how the page is used. No personal data is collected. <a href=\"privacy.html\" style=\"color:#fca5a5\">Privacy policy</a></div>
-    <button id="ckNo" style="font:inherit;font-weight:600;background:transparent;color:#fff;border:1px solid #6b7280;border-radius:8px;padding:6px 12px;cursor:pointer">Decline</button>
-    <button id="ckYes" style="font:inherit;font-weight:600;background:#c8102e;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer">Accept</button>
+    <div style="flex:1;min-width:220px" data-i18n="ck_text">We use cookies for anonymous usage statistics (Google Analytics) to see how the page is used. No personal data is collected. <a href=\"privacy.html\" style=\"color:#fca5a5\">Privacy policy</a></div>
+    <button id="ckNo" data-i18n="ck_no" style="font:inherit;font-weight:600;background:transparent;color:#fff;border:1px solid #6b7280;border-radius:8px;padding:6px 12px;cursor:pointer">Decline</button>
+    <button id="ckYes" data-i18n="ck_yes" style="font:inherit;font-weight:600;background:#c8102e;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer">Accept</button>
   </div>
 </div>
 <script>
@@ -69,6 +70,7 @@ banner = '''<div id="cookieBar" style="display:none;position:fixed;left:12px;rig
     var g=e.target.closest("#series button"); if(g){ev("series_filter",{series:g.dataset.g});return;}
     var t=e.target.closest("[data-tl]"); if(t){ev("timeline_nav",{step:t.dataset.tl});return;}
   },true);
+  if(window.applyStatic) applyStatic();
   var q=document.getElementById("q"),tm; if(q) q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){if(q.value.trim().length>1) ev("search",{search_term:q.value.trim().slice(0,60)});},1200);});
 })();
 </script>

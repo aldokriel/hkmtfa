@@ -1,4 +1,4 @@
-# Hong Kong Masters Track and Field
+# HONG KONG Track & Field
 
 Promoting masters athletics in Hong Kong: a planner and collection of masters track & field meets. Live at https://hkmtfa.com
 

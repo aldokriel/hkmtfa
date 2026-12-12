@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hong Kong Masters Track and Field</title>
+<title>HONG KONG Track &amp; Field</title>
 <meta name="description" content="Promoting masters athletics in Hong Kong. A planner and collection of masters track and field meets in Hong Kong, mainland China and around the world. It is not an entry system: enter each competition on the organiser's own website.">
-<meta property="og:title" content="Hong Kong Masters Track and Field">
+<meta property="og:title" content="HONG KONG Track &amp; Field">
 <meta property="og:description" content="Promoting masters athletics in Hong Kong. A planner and collection of masters track and field meets in Hong Kong, mainland China and around the world. Not an entry system.">
 <meta property="og:image" content="https://hkmtfa.com/apple-touch-icon.png">
 <meta property="og:url" content="https://hkmtfa.com/">
@@ -169,36 +169,42 @@ h1.brand img{border-radius:8px;flex:none}
 .lede,.disclaimer{max-width:none}
 h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#16181d;margin:22px 0 10px;padding-left:10px;border-left:4px solid #c8102e}
 @media (max-width:1400px){.st{flex-wrap:wrap;max-width:190px}}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lang{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 4px;font-size:12px;flex:none;margin-top:4px}
+.lang button{border:0;background:none;font:inherit;font-weight:600;color:var(--muted);padding:3px 8px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#c8102e;color:#fff}
+.lang span{color:#d1d5db}
+.tl-today span{white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1 class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c8102e%22/%3E%20%20%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22/%3E%20%20%3Crect%20x%3D%2216%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-opacity%3D%22.8%22/%3E%3C/svg%3E" alt="" width="34" height="34">Hong Kong Masters Track and Field</h1>
-  <p class="lede">Planner and collection of masters track &amp; field meets all over the world.</p>
-  <p class="contact">Add a meeting, email us <a href="mailto:info@hkmtfa.com">info@hkmtfa.com</a></p>
+  <div class="topbar"><h1 class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c8102e%22/%3E%20%20%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22/%3E%20%20%3Crect%20x%3D%2216%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-opacity%3D%22.8%22/%3E%3C/svg%3E" alt="" width="34" height="34"><span data-i18n="brand">HONG KONG Track &amp; Field</span></h1><div class="lang"><button data-lang="en">ENG</button><span>|</span><button data-lang="zh">中文</button></div></div>
+  <p class="lede" data-i18n="lede">Planner and collection of masters track &amp; field meets all over the world.</p>
+  <p class="contact" data-i18n="contact">Add a meeting, email us <a href="mailto:info@hkmtfa.com">info@hkmtfa.com</a></p>
 
-  <h2 class="sec">Your race schedule</h2>
+  <h2 class="sec" data-i18n="sec_sched">Your race schedule</h2>
   <div class="tl" id="timeline">
     <div class="tl-head">
-      <h2>Next 6 weeks</h2>
+      <h2 data-i18n="next6">Next 6 weeks</h2>
       <span class="tl-range" id="tlRange"></span>
-      <div class="tl-nav"><button data-tl="-2">‹</button><button data-tl="0">Today</button><button data-tl="2">›</button></div>
-      <div class="tl-legend"><span><i style="background:var(--entered-bg);border:1.5px solid var(--entered)"></i>Entered</span><span><i style="background:var(--pending-bg);border:1.5px dotted var(--pending)"></i>Pending</span><span><i style="background:var(--considering-bg);border:1.5px dashed var(--considering)"></i>Considering</span><span><i style="background:#dc2626;width:2px;height:12px"></i>Today</span></div>
+      <div class="tl-nav"><button data-tl="-2">‹</button><button data-tl="0" data-i18n="today">Today</button><button data-tl="2">›</button></div>
+      <div class="tl-legend"><span><i style="background:var(--entered-bg);border:1.5px solid var(--entered)"></i><span data-i18n="st_entered">Entered</span></span><span><i style="background:var(--pending-bg);border:1.5px dotted var(--pending)"></i><span data-i18n="st_pending">Pending</span></span><span><i style="background:var(--considering-bg);border:1.5px dashed var(--considering)"></i><span data-i18n="st_considering">Considering</span></span><span><i style="background:#dc2626;width:2px;height:12px"></i><span data-i18n="today">Today</span></span></div>
     </div>
     <div class="tl-scroll"><div class="tl-grid" id="tlGrid"></div></div>
     <div class="wk" id="tlWeeks"></div>
     <div class="sched">
-      <div class="sched-head"><h3>Copy-ready schedule</h3><button id="copySched">Copy</button></div>
+      <div class="sched-head"><h3 data-i18n="copyhead">Copy-ready schedule</h3><button id="copySched" data-i18n="copy">Copy</button></div>
       <textarea id="schedText" readonly="" rows="6"></textarea>
-      <div class="sched-note">All upcoming Entered races, plus Pending races marked "pending" and Considering races marked "tbc". Updates when you change a status.</div>
+      <div class="sched-note" data-i18n="schednote">All upcoming Entered races, plus Pending races marked "pending" and Considering races marked "tbc". Updates when you change a status.</div>
     </div>
   </div>
   <div class="tl-tip" id="tlTip"></div>
-  <h2 class="sec">Upcoming races</h2>
+  <h2 class="sec" data-i18n="sec_up">Upcoming races</h2>
   <div class="summary" id="summary"></div>
 
   <div class="controls">
-    <label>Series</label>
+    <label data-i18n="series">Series</label>
     <div class="seg" id="series">
       <button data-g="all" class="on">All</button>
       <button data-g="wse">WSE</button>
@@ -208,12 +214,12 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
       <button data-g="wma">WMA</button>
       <button data-g="other">Others</button>
     </div>
-    <input type="search" id="q" placeholder="Search races – name, venue, city, district, date…" autocomplete="off">
-    <label class="chk"><input type="checkbox" id="hidePast" checked=""> Hide past</label>
+    <input type="search" id="q" data-i18n-ph="search" placeholder="Search races – name, venue, city, district, date…" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="hidePast" checked=""><span data-i18n="hidepast"> Hide past</span></label>
   </div>
 
   <div id="tables"></div>
-  <div class="disclaimer"><b>Disclaimer:</b> We don't collect any personal data. Any races you mark stay only in your own browser on your own device. If you accept cookies, anonymous usage statistics are collected with Google Analytics. Meet details are collected from organisers' websites and can change, so always check with the organiser. <b>You must enter every competition yourself</b>, directly with its organiser.</div>
+  <div class="disclaimer" data-i18n="disc_ga"><b>Disclaimer:</b> We don't collect any personal data. Any races you mark stay only in your own browser on your own device. If you accept cookies, anonymous usage statistics are collected with Google Analytics. Meet details are collected from organisers' websites and can change, so always check with the organiser. <b>You must enter every competition yourself</b>, directly with its organiser.</div>
   <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · List updated 12 Dec 2026. Your picks are saved in this browser only. WSE = WSE Athletics Open (China/Malaysia, enter via wse.run or the WSE app). LCSD = Hong Kong District Age Group Athletic Meet (enrol via SmartPLAY / district office). HKAAA = Hong Kong, China Association of Athletics Affiliates (hkaaa.com/en/comp.php, track &amp; field only). SA Masters = South African masters calendar (track &amp; field only). WMA = World Masters Athletics championships (world-masters-athletics.org, track &amp; field only). Others = other open / masters meets. GD = Guangdong (easiest from Hong Kong). Distance = approx. straight-line km from Hong Kong to the venue city (0 = in Hong Kong). Deadlines in red close within 7 days. Sources: wse.run/p/match · lcsd.gov.hk District Age Group Competitions · hkaaa.com/en/comp.php · tcaa.com.hk.</p>
 </div>
 <div class="save" id="save">Saved</div>
@@ -325,7 +331,7 @@ function distKm(r){
 }
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function fmtDate(r){
-  if(r.tbd) return {top:r.tbd, dow:"dates TBD"};
+  if(r.tbd) return (typeof ZHMODE==="function" && ZHMODE()) ? {top:r.tbd.replace(/^(\w+)-(\d{4})$/,(m,mo,y)=>`${y}年${MON.indexOf(mo)+1}月`), dow:"日期待定"} : {top:r.tbd, dow:"dates TBD"};
   const start=new Date(r.d+"T12:00:00Z"), end=new Date((ENDS[r.id]||r.d)+"T12:00:00Z");
   const days=[]; for(let d=new Date(start); d<=end; d.setUTCDate(d.getUTCDate()+1)) days.push(new Date(d));
   const join = a => a.length<=1 ? a.join("") : a.slice(0,-1).join(",")+"&"+a[a.length-1];
@@ -336,6 +342,15 @@ function fmtDate(r){
           + "-" + MON[last.getUTCMonth()] + "-" + last.getUTCFullYear();
   } else {
     top = String(days[0].getUTCDate()).padStart(2,"0")+"-"+MON[days[0].getUTCMonth()]+"&"+String(last.getUTCDate()).padStart(2,"0")+"-"+MON[last.getUTCMonth()]+"-"+last.getUTCFullYear();
+  }
+  if(typeof ZHMODE==="function" && ZHMODE()){
+    const f=days[0], y=last.getUTCFullYear();
+    let zt;
+    if(days.length===1) zt=`${y}年${f.getUTCMonth()+1}月${f.getUTCDate()}日`;
+    else if(f.getUTCMonth()===last.getUTCMonth()) zt=`${y}年${f.getUTCMonth()+1}月${f.getUTCDate()}&${last.getUTCDate()}日`;
+    else zt=`${y}年${f.getUTCMonth()+1}月${f.getUTCDate()}日&${last.getUTCMonth()+1}月${last.getUTCDate()}日`;
+    const zd = days.length>2 ? DOW_ZH[f.getUTCDay()]+"–"+DOW_ZH[last.getUTCDay()] : days.map(d=>DOW_ZH[d.getUTCDay()]).join("&");
+    return {top:zt, dow:"星期"+zd};
   }
   const dow = days.length>2 ? DOW[days[0].getUTCDay()]+"–"+DOW[last.getUTCDay()] : join(days.map(d=>DOW[d.getUTCDay()]));
   return {top, dow};
@@ -357,6 +372,97 @@ let artifactApi = null, timer = null;
 function today(){ const t=new Date(); return t.toISOString().slice(0,10); }
 function daysTo(d){ return Math.round((new Date(d+"T23:59:59+08:00") - new Date())/86400000); }
 
+// ---------- i18n (English / Traditional Chinese) ----------
+let LANG = "en";
+try{ const sv=localStorage.getItem("hkmtfa_lang"); LANG = sv || ((navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en"); }catch(e){}
+const ZH = {
+  brand:"香港田徑",
+  st_entered:"已報名", st_pending:"待定", st_considering:"考慮中",
+  lede:"世界各地長青田徑賽事的規劃工具及資料彙編。",
+  contact:'新增賽事，請電郵 <a href="mailto:info@hkmtfa.com">info@hkmtfa.com</a>',
+  sec_sched:"你的比賽日程", sec_up:"即將舉行的比賽",
+  next6:"未來 6 週", today:"今天", copyhead:"可複製的日程", copy:"複製", copied:"已複製 ✓", selcopy:"請選取並複製",
+  schednote:"列出所有即將舉行的「已報名」比賽；「待定」比賽標示「待定」，「考慮中」比賽標示「未確定」。更改狀態後會自動更新。",
+  series:"系列", all:"全部", hidepast:" 隱藏已過賽事", search:"搜尋比賽 – 名稱、場地、城市、地區、日期…",
+  disc:"<b>免責聲明：</b>本網站不會儲存你的資料。你標記的比賽只會儲存在你自己裝置的瀏覽器內，不會傳送給我們。賽事資料取自主辦單位網站，或會變更，請以主辦單位公布為準。<b>你必須自行直接向主辦單位報名參加每項比賽。</b>",
+  disc_ga:"<b>免責聲明：</b>我們不會收集任何個人資料。你標記的比賽只會儲存在你自己裝置的瀏覽器內。如你接受 Cookie，我們會透過 Google Analytics 收集匿名使用統計數據。賽事資料取自主辦單位網站，或會變更，請以主辦單位公布為準。<b>你必須自行直接向主辦單位報名參加每項比賽。</b>",
+  ck_text:'我們使用 Cookie 收集匿名使用統計數據（Google Analytics），以了解網頁的使用情況。我們不會收集任何個人資料。<a href="privacy.html" style="color:#fca5a5">私隱政策</a>',
+  ck_no:"拒絕", ck_yes:"接受"
+};
+const ST_ZH = {entered:"已報名",pending:"待定",considering:"考慮中",no:"未報名"};
+const SERIES_ZH = {wse:"WSE",lcsd:"康文署",hkaaa:"田總",sam:"南非長青",wma:"WMA",other:"其他"};
+const DOW_ZH = ["日","一","二","三","四","五","六"];
+const RZ = { // id: [name, venue]
+ "wse-sjz":["石家莊","裕彤國際體育中心，河北"],"wse-ly":["洛陽","洛陽奧林匹克體育中心，河南"],"wse-cd":["成都","四川城市職業學院"],"wse-km":["昆明","昆明經開區文體中心"],
+ "wse-hz":["杭州","蕭山體育中心"],"wse-xa":["西安","陝西省體育場"],"wse-nc":["南昌","江西奧林匹克體育中心"],"wse-gz1":["廣州","廣州城市理工學院"],
+ "wse-zmd":["駐馬店","駐馬店體育中心，河南"],"wse-qz":["泉州","泉州師範學院第二田徑場"],"wse-ls":["麗水","麗水全民健身中心，浙江"],"wse-jh":["馬來西亞（柔佛）","Educity 體育綜合中心，依斯干達公主城"],
+ "wse-wh":["武漢","武漢輕工大學金銀湖校區"],"wse-chz":["郴州","郴州奧林匹克體育中心，湖南"],"wse-my":["綿陽","綿陽南河體育中心，四川"],"wse-sh":["上海","閔行區體育場"],
+ "wse-nn":["南寧","廣西體育中心體育場"],"wse-sg":["韶關","韶關西河體育中心，廣東"],"wse-gz2":["廣州","黃埔體育中心"],"wse-ganz":["贛州","贛州全民健身中心，江西"],
+ "wse-xm":["海峽兩岸廈門海滄田徑挑戰賽","廈門海滄體育中心"],"wse-nj":["南京","樂動力江寧數字體育中心"],"wse-cq":["重慶","江津區體育場"],"wse-fs":["佛山","高明體育中心"],
+ "wse-wz":["溫州","甌海奧林匹克體育中心"],"wse-ty":["太原","山西體育中心紅燈籠體育場"],"wse-jn":["濟南","山東省體育中心"],
+ "wse-finals-2027":["WSE 亞太區年度總決賽","順德德勝體育中心，佛山"],"wse-qionghai":["瓊海（海南）","瓊海文化體育中心，海南"],"wse-yuxi":["玉溪","玉溪高原體育中心（副場），雲南"],
+ "wse-cd2":["成都","雙流體育中心，成都"],"wse-huizhou":["惠州","惠州技師學院鳳凰運動場"],"wse-gz3":["廣州","廣州大學城體育中心"],"wse-zz":["鄭州","鄭州奧林匹克體育中心，河南"],
+ "wse-yulin":["玉林","玉林體育中心體育場，廣西"],"wse-km2":["昆明","昆明體育中心體育場"],"wse-cq2":["重慶","大田灣全民健身中心，重慶"],"wse-qd":["青島","青島市民健身中心，山東"],
+ "wse-bengbu":["蚌埠","蚌埠奧林匹克體育中心，安徽"],"wse-sz":["深圳","紅花山體育中心，深圳光明區"],"wse-xa2":["西安","陝西省體育場"],"wse-lz":["蘭州","蘭州奧林匹克體育中心，甘肅"],
+ "wse-gz4":["廣州","花都區體育中心，廣州"],"wse-urumqi":["烏魯木齊","烏魯木齊奧林匹克體育中心體育場"],"wse-suqian":["宿遷","宿遷奧林匹克體育中心，江蘇"],"wse-dalian":["大連","大連體育中心體育場，遼寧"],
+ "wse-shenyang":["瀋陽","瀋陽市沈河區文化體育中心"],"wse-bj":["北京","北京朝陽體育中心"],"wse-handan":["邯鄲","邯鄲體育中心，河北"],"wse-hz2":["杭州","蕭山體育中心，杭州"],"wse-liaocheng":["聊城","山東聊城體育公園"],
+ "lcsd-wts":["黃大仙區"],"lcsd-yl":["元朗區"],"lcsd-sk":["西貢區"],"lcsd-north":["北區"],"lcsd-wc":["灣仔區"],"lcsd-ssp":["深水埗區"],"lcsd-st":["沙田區"],"lcsd-kt":["葵青區"],
+ "lcsd-tm":["屯門區"],"lcsd-east":["東區"],"lcsd-kc":["九龍城區"],"lcsd-tw":["荃灣區"],"lcsd-south":["南區"],"lcsd-ytm":["油尖旺區"],"lcsd-tp":["大埔區"],"lcsd-kwt":["觀塘區"],
+ "hkaaa-masters11":["第十一屆香港長青田徑錦標賽","將軍澳運動場"],"hkaaa-familymax":["港珠澳大橋半馬拉松 2026 – Family MAX 趣味田徑","亞洲國際博覽館"],
+ "hkaaa-preseason-2027":["2027 季前田徑測試賽暨接力嘉年華","灣仔運動場"],"tcaa-citizens-l1-2027":["2027 市民田徑錦標賽 – 第一站","灣仔運動場"],
+ "sam-kakamas-2027":["HMO Kleure Atletiek","Martin Oosthuizen 中學，卡卡馬斯"],"sam-gn-2027":["北豪登長青錦標賽","Pilditch 體育場，比勒陀利亞"],"sam-cg-2027":["中豪登長青錦標賽","傑米斯頓體育場，傑米斯頓"],
+ "sam-sama-2027":["南非長青田徑錦標賽","綠點體育場，開普敦"],"sam-africa-2027":["非洲長青田徑錦標賽","Pilditch 體育場，比勒陀利亞"],
+ "oceania-masters-2027":["大洋洲長青田徑區域錦標賽","Ngā Puna Wai 體育中心，紐西蘭基督城"],"wma-indoors-2027":["世界長青田徑室內錦標賽","阿拉楚阿縣體育及活動中心，美國佛羅里達州蓋恩斯維爾"],
+ "european-stadia-2027":["歐洲長青田徑錦標賽","哈尤體育場，芬蘭于韋斯屈萊"],"south-american-masters-2027":["南美洲長青田徑錦標賽","費利克斯·卡普里萊斯體育場，玻利維亞科恰班巴"],
+ "european-indoor-2028":["歐洲長青田徑室內錦標賽","Crownpoint 體育場，蘇格蘭格拉斯哥"],"wma-2028":["世界長青田徑錦標賽","荷蘭布雷達"],"wma-2030":["世界長青田徑錦標賽","美國德州休斯頓"],
+ "tcaa-relay-2026":["市民體育會接力賽","青衣運動場"],"thai-masters-2027":["泰國長青田徑賽","泰國碧差汶"],"hsbc-sportsday-2026":["滙豐運動日","啟德青年運動場"]
+};
+const EZ = { // entry texts
+ "See prospectus":"請參閱比賽章程","See organiser":"請向主辦單位查詢","See WMA page":"請參閱 WMA 網頁","See SAMA":"請參閱 SAMA","Check with organiser":"請向主辦單位查詢",
+ "Dates still to be confirmed":"日期待定","Confirmed":"已確認","Internal (HSBC)":"內部活動（滙豐）","8–14 Oct (closed)":"10月8–14日（已截止）","8–14 Dec 2026":"2026年12月8–14日",
+ "See regulations · fee payment notice issued 14 Oct":"請參閱比賽規程 · 已於10月14日發出報名費繳費通知","Closed 14 Oct (noon)":"已於10月14日（中午）截止",
+ "Entries open – apply online (deadline in regulations)":"現正接受網上報名（截止日期見規程）","Deadline 19 Dec 2026 (or when full)":"2026年12月19日截止（或額滿即止）"
+};
+const SHORT_ZH = {"tcaa-relay-2026":["青衣","TCAA"],"hsbc-sportsday-2026":["啟德","滙豐運動日"],"hkaaa-masters11":["將軍澳","香港長青錦標賽"],"hkaaa-familymax":["亞博","田總"],
+ "hkaaa-preseason-2027":["灣仔","田總季前測試賽"],"tcaa-citizens-l1-2027":["灣仔","市民錦標賽第一站"],"thai-masters-2027":["碧差汶","泰國長青賽"],"wse-finals-2027":["佛山","WSE 總決賽"],
+ "sam-kakamas-2027":["卡卡馬斯","HMO Kleure Atletiek"],"sam-gn-2027":["比勒陀利亞","北豪登長青"],"sam-cg-2027":["傑米斯頓","中豪登長青"],"sam-sama-2027":["開普敦","南非長青錦標賽"],"sam-africa-2027":["比勒陀利亞","非洲長青"],
+ "oceania-masters-2027":["基督城","大洋洲長青"],"wma-indoors-2027":["蓋恩斯維爾","WMA 室內"],"wma-2028":["布雷達","WMA 錦標賽"],"wma-2030":["休斯頓","WMA 錦標賽"],
+ "european-stadia-2027":["于韋斯屈萊","歐洲長青"],"south-american-masters-2027":["科恰班巴","南美洲長青"],"european-indoor-2028":["格拉斯哥","歐洲長青室內"]};
+const ZHMODE = ()=>LANG==="zh";
+function L(en,zh){ return ZHMODE()?zh:en; }
+function stLabel(k,en){ return ZHMODE()?ST_ZH[k]:en; }
+function seriesName(g){ return ZHMODE()?SERIES_ZH[g]:SERIES[g]; }
+function rName(r){ if(ZHMODE()&&RZ[r.id]) return RZ[r.id][0]; return r.g==="lcsd" ? r.n+" District" : r.n; }
+function rNameShort(r){ if(ZHMODE()&&RZ[r.id]) return RZ[r.id][0]; return r.n; }
+function rVenue(r){ if(ZHMODE()) return (RZ[r.id]&&RZ[r.id][1]) || (r.v ? r.v : "香港 · 地區比賽"); return r.v || "Hong Kong · district meet"; }
+function rEntry(r){ if(!ZHMODE()) return r.g==="lcsd" ? `Enrolment: ${r.e}` : r.e; const z=EZ[r.e]||r.e; return r.g==="lcsd" ? `報名：${z}` : z; }
+function zhDate(d){ return `${d.getUTCMonth()+1}月${d.getUTCDate()}日`; }
+function applyStatic(){
+  document.documentElement.lang = ZHMODE()?"zh-Hant-HK":"en";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
+    const k=el.dataset.i18n; el.innerHTML = (ZHMODE() && ZH[k]!==undefined) ? ZH[k] : el.dataset.en;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    if(el.dataset.enPh===undefined) el.dataset.enPh = el.placeholder;
+    el.placeholder = ZHMODE()? ZH[el.dataset.i18nPh] : el.dataset.enPh;
+  });
+  document.querySelectorAll("#series button").forEach(b=>{ if(b.dataset.en===undefined) b.dataset.en=b.textContent; b.textContent = ZHMODE()? (b.dataset.g==="all"?ZH.all:SERIES_ZH[b.dataset.g]) : b.dataset.en; });
+  const ft=document.querySelector(".foot");
+  if(ft){ if(ft.dataset.en===undefined) ft.dataset.en=ft.innerHTML;
+    if(!ZHMODE()) ft.innerHTML=ft.dataset.en;
+    else { const en=ft.dataset.en; const m=en.match(/List updated (\d+) (\w+) (\d{4})/); const mi=m?MON.indexOf(m[2]):-1;
+      const upd = m? `名單更新於 ${m[3]}年${mi+1}月${m[1]}日。` : "";
+      const pv = /privacy\.html/.test(en) ? '<a href="privacy.html" style="color:inherit">私隱政策</a> · ' : "";
+      const pk = /saved in this browser only/.test(en) ? "你的選擇只會儲存在此瀏覽器。" : "";
+      ft.innerHTML = pv+upd+pk+" WSE = WSE 田徑公開賽（中國／馬來西亞，經 wse.run 或 WSE 應用程式報名）。康文署 = 香港分區分齡田徑比賽（經 SmartPLAY／地區康樂事務辦事處報名）。田總 = 中國香港田徑總會（hkaaa.com，只列田徑賽事）。南非長青 = 南非長青賽事日程（只列田徑）。WMA = 世界長青田徑總會錦標賽（world-masters-athletics.org，只列田徑）。其他 = 其他公開／長青賽事。粵 = 廣東（由香港出發最方便）。距離 = 由香港到比賽城市的大約直線距離（0 = 在香港）。紅色截止日期表示 7 天內截止。資料來源：wse.run · lcsd.gov.hk · hkaaa.com · tcaa.com.hk · world-masters-athletics.org。"; }
+  }
+  const ttl = document.querySelector("title"); if(ttl){ if(ttl.dataset.en===undefined) ttl.dataset.en=document.title; document.title = ZHMODE()? "香港田徑" : ttl.dataset.en; }
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===LANG));
+}
+window.applyStatic = applyStatic;
+document.addEventListener("click", e=>{ const b=e.target.closest(".lang button"); if(!b) return; LANG=b.dataset.lang; try{localStorage.setItem("hkmtfa_lang",LANG);}catch(_){} applyStatic(); render(); try{ if(window.gtag) gtag("event","language",{lang:LANG}); }catch(_){} });
+
 function render(){
   renderTimeline();
   renderSchedule();
@@ -367,7 +473,7 @@ function render(){
   const counts = {entered:0,pending:0,considering:0,no:0};
   RACES.forEach(r=>{ counts[state[r.id]||"no"]++; });
   document.getElementById("summary").innerHTML = ST.map(([k,l])=>
-    `<div class="pill"><span class="dot" style="background:${COLORS[k]}"></span>${l}: ${counts[k]}</div>`).join("");
+    `<div class="pill"><span class="dot" style="background:${COLORS[k]}"></span>${stLabel(k,l)}: ${counts[k]}</div>`).join("");
 
   let prev = null;
   const LABEL = Object.fromEntries(ST);
@@ -375,26 +481,26 @@ function render(){
       const s = state[r.id]||"no";
       if(series!=="all" && r.g!==series) return false;
       if(hidePast && r.d < t) return false;
-      if(q){ const hay = [r.n, r.v, r.e, fmtDate(r).top, fmtDate(r).dow, SERIES[r.g], r.g==="lcsd"?"district hong kong":"", r.gd?"guangdong":""].join(" ").toLowerCase(); if(!q.split(/\s+/).every(w=>hay.includes(w))) return false; }
+      if(q){ const hay = [r.n, r.v, r.e, (RZ[r.id]||[]).join(" "), EZ[r.e]||"", SERIES_ZH[r.g], fmtDate(r).top, fmtDate(r).dow, SERIES[r.g], r.g==="lcsd"?"district hong kong":"", r.gd?"guangdong":""].join(" ").toLowerCase(); if(!q.split(/\s+/).every(w=>hay.includes(w))) return false; }
       return true;
     }).sort((a,b)=>(RANK[state[a.id]||"no"]-RANK[state[b.id]||"no"]) || a.d.localeCompare(b.d)).map(r=>{
       const s = state[r.id]||"no";
       const past = r.d < t;
-      const hdr = s!==prev ? `<tr class="grp"><td colspan="6"><span class="dot" style="background:${COLORS[s]}"></span>${LABEL[s]}</td></tr>` : "";
+      const hdr = s!==prev ? `<tr class="grp"><td colspan="6"><span class="dot" style="background:${COLORS[s]}"></span>${stLabel(s,LABEL[s])}</td></tr>` : "";
       prev = s;
-      const btns = `<div class="st">${ST.map(([k,l])=>`<button class="${k}${s===k?" on "+k:""}" data-id="${r.id}" data-s="${k}">${l}</button>`).join("")}</div>`;
+      const btns = `<div class="st">${ST.map(([k,l])=>`<button class="${k}${s===k?" on "+k:""}" data-id="${r.id}" data-s="${k}">${stLabel(k,l)}</button>`).join("")}</div>`;
       let entry;
       if(r.g==="wse"){
         const dd = daysTo(r.dl);
         const cls = dd<0?"closed":(dd<=7?"soon":"");
-        entry = `<span class="dl ${cls}">Deadline ${new Date(r.dl+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}${dd>=0&&dd<=7?` (${dd}d)`:""}</span>`;
-      } else entry = r.g==="lcsd" ? `Enrolment: ${r.e}` : r.e;
-      const venue = r.v || "Hong Kong · district meet";
-      const name = r.g==="lcsd" ? r.n + " District" : r.n;
-      return hdr + `<tr class="${s?"s-"+s:""}${past?" past":""}"><td data-l="Date" class="date">${fmtDate(r).top}<div class="dow">(${fmtDate(r).dow})</div></td><td data-l="Series"><span class="ser ${r.g}">${SERIES[r.g]}</span></td><td data-l="Race">${linkOf(r)?`<a class="name rlink" href="${linkOf(r)}" target="_blank" rel="noopener" title="Open competition details">${name} <span class="ext">↗</span></a>`:`<span class="name">${name}</span>`}${r.gd?'<span class="gd">GD</span>':""}<div class="v">${venue}</div>${(s==="entered"||s==="considering")&&!r.tbd?`<a class="cal ${s}" href="${calLink(r,s)}" target="_blank" rel="noopener">📅 Add to Google Calendar</a>`:""}</td><td data-l="Distance" class="km">${distKm(r)===0?"0 km":"~"+distKm(r).toLocaleString()+" km"}</td><td data-l="Entry">${entry}</td><td>${btns}</td></tr>`;
+        entry = `<span class="dl ${cls}">${L("Deadline "+new Date(r.dl+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}), "截止 "+zhDate(new Date(r.dl+"T12:00:00Z")))}${dd>=0&&dd<=7?L(` (${dd}d)`,`（${dd}天）`):""}</span>`;
+      } else entry = rEntry(r);
+      const venue = rVenue(r);
+      const name = rName(r);
+      return hdr + `<tr class="${s?"s-"+s:""}${past?" past":""}"><td data-l="Date" class="date">${fmtDate(r).top}<div class="dow">(${fmtDate(r).dow})</div></td><td data-l="Series"><span class="ser ${r.g}">${seriesName(r.g)}</span></td><td data-l="Race">${linkOf(r)?`<a class="name rlink" href="${linkOf(r)}" target="_blank" rel="noopener" title="${L("Open competition details","開啟比賽詳情")}">${name} <span class="ext">↗</span></a>`:`<span class="name">${name}</span>`}${r.gd?`<span class="gd">${L("GD","粵")}</span>`:""}<div class="v">${venue}</div>${(s==="entered"||s==="considering")&&!r.tbd?`<a class="cal ${s}" href="${calLink(r,s)}" target="_blank" rel="noopener">📅 ${L("Add to Google Calendar","加入 Google 日曆")}</a>`:""}</td><td data-l="Distance" class="km">${distKm(r)===0?"0 km":"~"+distKm(r).toLocaleString()+" km"}</td><td data-l="Entry">${entry}</td><td>${btns}</td></tr>`;
     }).join("");
-  const empty = `<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px">No races match</td></tr>`;
-  document.getElementById("tables").innerHTML = `<section><table><thead><tr><th>Date</th><th>Series</th><th>Race</th><th title="Approx. straight-line distance from Hong Kong">Distance</th><th>Entry</th><th>Status</th></tr></thead><tbody>${rows||empty}</tbody></table></section>`;
+  const empty = `<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px">${L("No races match","沒有符合的比賽")}</td></tr>`;
+  document.getElementById("tables").innerHTML = `<section><table><thead><tr><th>${L("Date","日期")}</th><th>${L("Series","系列")}</th><th>${L("Race","比賽")}</th><th title="${L("Approx. straight-line distance from Hong Kong","由香港出發的大約直線距離")}">${L("Distance","距離")}</th><th>${L("Entry","報名")}</th><th>${L("Status","狀態")}</th></tr></thead><tbody>${rows||empty}</tbody></table></section>`;
 }
 
 function calLink(r,s){
@@ -421,7 +527,7 @@ function renderTimeline(){
   const start = new Date(+mon + tlShift*7*DAY);
   const WEEKS = 6, span = WEEKS*7;
   const end = new Date(+start + span*DAY); // exclusive
-  document.getElementById("tlRange").textContent = `${ddmmm(start)}-${start.getUTCFullYear()} to ${ddmmm(new Date(+end-DAY))}-${new Date(+end-DAY).getUTCFullYear()} · week by week`;
+  document.getElementById("tlRange").textContent = ZHMODE() ? `${start.getUTCFullYear()}年${zhDate(start)} 至 ${new Date(+end-DAY).getUTCFullYear()}年${zhDate(new Date(+end-DAY))} · 按週顯示` : `${ddmmm(start)}-${start.getUTCFullYear()} to ${ddmmm(new Date(+end-DAY))}-${new Date(+end-DAY).getUTCFullYear()} · week by week`;
   const evs = RACES.filter(r=>{ const s=state[r.id]; return (s==="entered"||s==="pending"||s==="considering") && !r.tbd; })
     .map(r=>({r, s:state[r.id], a:new Date(r.d+"T00:00:00Z"), b:new Date((ENDS[r.id]||r.d)+"T00:00:00Z")}))
     .filter(e=> e.b >= start && e.a < end)
@@ -432,7 +538,7 @@ function renderTimeline(){
   for(let w=0; w<WEEKS; w++){
     const ws=new Date(+start+w*7*DAY);
     const showMonth = w===0 || ws.getUTCDate()<=7;
-    head += `<div class="${w===curWk?"cur":""}"><b>Wk ${w+1}</b>${ddmmm(ws)}</div>`;
+    head += `<div class="${w===curWk?"cur":""}"><b>${L("Wk "+(w+1),"第"+(w+1)+"週")}</b>${ZHMODE()?zhDate(ws):ddmmm(ws)}</div>`;
   }
   head += '</div>';
   // lanes: one per event, labels to the right of the bar
@@ -442,23 +548,23 @@ function renderTimeline(){
     const a = Math.max(0,(e.a-start)/DAY), b = Math.min(span,(e.b-start)/DAY+1);
     const left = a/span*100, width = (b-a)/span*100;
     const f = fmtDate(e.r);
-    const tip = `${esc(e.r.n)}${e.r.g==="lcsd"?" District":""}<br>${f.top} (${f.dow})<br>${esc(e.r.v||"Hong Kong")}<br>${SERIES[e.r.g]} · ${LABEL_OF[e.s]}`;
-    const name = (e.r.g==="lcsd"? "LCSD "+e.r.n : e.r.g==="wse" ? "WSE "+e.r.n : e.r.n);
-    bars += `<div class="tl-bar ${e.s}${left+width/2>55?" flip":""}" style="left:${left}%;width:${width}%;top:${8+i*LANE}px" data-tip="${tip.replace(/"/g,"&quot;")}"><span class="lbl">${esc(name)} · ${ddmmm(e.a)}</span></div>`;
+    const tip = `${esc(rName(e.r))}<br>${f.top} (${f.dow})<br>${esc(rVenue(e.r))}<br>${seriesName(e.r.g)} · ${stLabel(e.s,LABEL_OF[e.s])}`;
+    const name = ZHMODE() ? (e.r.g==="lcsd"||e.r.g==="wse" ? seriesName(e.r.g)+" "+rNameShort(e.r) : rNameShort(e.r)) : (e.r.g==="lcsd"? "LCSD "+e.r.n : e.r.g==="wse" ? "WSE "+e.r.n : e.r.n);
+    bars += `<div class="tl-bar ${e.s}${left+width/2>55?" flip":""}" style="left:${left}%;width:${width}%;top:${8+i*LANE}px" data-tip="${tip.replace(/"/g,"&quot;")}"><span class="lbl">${esc(name)} · ${ZHMODE()?zhDate(e.a):ddmmm(e.a)}</span></div>`;
   });
   let cols = ""; for(let w=0; w<WEEKS; w++) cols += `<div class="col ${w===curWk?"cur":""}"></div>`;
   const tPos = (today - start)/DAY + 0.5;
-  const todayLine = (tPos>=0 && tPos<=span) ? `<div class="tl-today" style="left:${tPos/span*100}%"><span>Today</span></div>` : "";
-  document.getElementById("tlGrid").innerHTML = head + `<div class="tl-body" style="height:${h}px">${cols}<div class="tl-lanes">${bars}</div>${todayLine}</div>` + (evs.length?"":'<div class="tl-empty">No races marked Entered, Pending or Considering in these 6 weeks.</div>');
+  const todayLine = (tPos>=0 && tPos<=span) ? `<div class="tl-today" style="left:${tPos/span*100}%"><span>${L("Today","今天")}</span></div>` : "";
+  document.getElementById("tlGrid").innerHTML = head + `<div class="tl-body" style="height:${h}px">${cols}<div class="tl-lanes">${bars}</div>${todayLine}</div>` + (evs.length?"":`<div class="tl-empty">${L("No races marked Entered, Pending or Considering in these 6 weeks.","這 6 週內沒有標記為已報名、待定或考慮中的比賽。")}</div>`);
   // week-by-week breakdown
   let wk = "";
   for(let w=0; w<WEEKS; w++){
     const ws=new Date(+start+w*7*DAY), we=new Date(+ws+6*DAY);
     const inWk = evs.filter(e=> e.a<=we && e.b>=ws);
     const away = w-curWk;
-    const rel = away===0?"This week":away===1?"Next week":away>1?`In ${away} weeks`:away===-1?"Last week":`${-away} weeks ago`;
-    wk += `<div class="wk-row ${w===curWk?"cur":""} ${inWk.length?"":"empty"}"><div class="wk-lbl">Wk ${w+1}: ${ddmmm(ws)} – ${ddmmm(we)}<small>${rel}</small></div><div class="wk-ev">${
-      inWk.length ? inWk.map(e=>{const f=fmtDate(e.r);return `<span class="chip ${e.s}"><span class="st">${LABEL_OF[e.s]}</span>${esc(e.r.g==="lcsd"?e.r.n+" District":e.r.n)} · ${f.top.replace(/-\d{4}$/,"")} (${f.dow})</span>`}).join("") : '<span class="wk-none">No races — training week</span>'
+    const rel = ZHMODE() ? (away===0?"本週":away===1?"下週":away>1?`${away} 週後`:away===-1?"上週":`${-away} 週前`) : (away===0?"This week":away===1?"Next week":away>1?`In ${away} weeks`:away===-1?"Last week":`${-away} weeks ago`);
+    wk += `<div class="wk-row ${w===curWk?"cur":""} ${inWk.length?"":"empty"}"><div class="wk-lbl">${ZHMODE()?`第${w+1}週：${zhDate(ws)} – ${zhDate(we)}`:`Wk ${w+1}: ${ddmmm(ws)} – ${ddmmm(we)}`}<small>${rel}</small></div><div class="wk-ev">${
+      inWk.length ? inWk.map(e=>{const f=fmtDate(e.r);return `<span class="chip ${e.s}"><span class="st">${stLabel(e.s,LABEL_OF[e.s])}</span>${esc(rName(e.r))} · ${ZHMODE()?f.top.replace(/^\d{4}年/,""):f.top.replace(/-\d{4}$/,"")} (${f.dow})</span>`}).join("") : `<span class="wk-none">${L("No races — training week","沒有比賽 — 訓練週")}</span>`
     }</div></div>`;
   }
   document.getElementById("tlWeeks").innerHTML = wk;
@@ -481,20 +587,26 @@ function schedLine(r){
   else if(a.getUTCMonth()===b.getUTCMonth()) when=`${a.getUTCDate()}-${b.getUTCDate()} ${MON[a.getUTCMonth()]}`;
   else when=`${a.getUTCDate()} ${MON[a.getUTCMonth()]}-${b.getUTCDate()} ${MON[b.getUTCMonth()]}`;
   const yr = a.getUTCFullYear()!==hkToday().getUTCFullYear() ? " "+a.getUTCFullYear() : "";
+  if(ZHMODE()){
+    const zw = r.tbd ? `${a.getUTCFullYear()}年${a.getUTCMonth()+1}月` : (+a===+b ? zhDate(a) : (a.getUTCMonth()===b.getUTCMonth() ? `${a.getUTCMonth()+1}月${a.getUTCDate()}-${b.getUTCDate()}日` : `${zhDate(a)}-${zhDate(b)}`));
+    const zy = (!r.tbd && a.getUTCFullYear()!==hkToday().getUTCFullYear()) ? a.getUTCFullYear()+"年" : "";
+    const [zp,zo] = SHORT_ZH[r.id] || [rNameShort(r), SERIES_ZH[r.g]];
+    return `${zy}${zw} ${zp}（${zo}）${state[r.id]==="considering"?" – 未確定":state[r.id]==="pending"?" – 待定":""}`;
+  }
   const [place,org] = SHORT[r.id] || [r.n, SERIES[r.g]];
   return `${when}${yr} ${place} (${org})${state[r.id]==="considering"?" – tbc":state[r.id]==="pending"?" – pending":""}`;
 }
 function renderSchedule(){
   const t=iso(hkToday());
   const list=RACES.filter(r=>{const s=state[r.id];return (s==="entered"||s==="pending"||s==="considering") && (ENDS[r.id]||r.d)>=t;}).sort((x,y)=>x.d.localeCompare(y.d));
-  const txt="Upcoming race schedule:\n"+(list.length?list.map(schedLine).join("\n"):"(none yet)");
+  const txt=L("Upcoming race schedule:","即將參加的比賽：")+"\n"+(list.length?list.map(schedLine).join("\n"):L("(none yet)","（暫無）"));
   const ta=document.getElementById("schedText"); ta.value=txt; ta.rows=Math.min(14,list.length+2);
 }
 document.getElementById("copySched").addEventListener("click", async e=>{
   const ta=document.getElementById("schedText"), btn=e.currentTarget;
-  try{ await navigator.clipboard.writeText(ta.value); btn.textContent="Copied ✓"; }
-  catch(err){ ta.focus(); ta.select(); try{ document.execCommand("copy"); btn.textContent="Copied ✓"; }catch(e2){ btn.textContent="Select & copy"; } }
-  setTimeout(()=>btn.textContent="Copy",1600);
+  try{ await navigator.clipboard.writeText(ta.value); btn.textContent=L("Copied ✓",ZH.copied); }
+  catch(err){ ta.focus(); ta.select(); try{ document.execCommand("copy"); btn.textContent=L("Copied ✓",ZH.copied); }catch(e2){ btn.textContent=L("Select & copy",ZH.selcopy); } }
+  setTimeout(()=>btn.textContent=L("Copy",ZH.copy),1600);
 });
 
 function flash(msg){ const el=document.getElementById("save"); el.textContent=msg; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1400); }
@@ -503,12 +615,12 @@ function persist(){
   try{ localStorage.setItem("raceTrackerState", JSON.stringify(state)); }catch(e){}
   clearTimeout(timer);
   timer = setTimeout(async ()=>{
-    if(!artifactApi){ flash("Saved in this browser"); return; }
+    if(!artifactApi){ flash(L("Saved in this browser","已儲存在此瀏覽器")); return; }
     try{
       const src = window.__SRC__.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/, `$1${JSON.stringify(state).replace(/</g,"\\u003c")}$2`);
       await artifactApi.publish(src);
-      flash("Saved");
-    }catch(e){ flash("Saved in this browser only"); }
+      flash(L("Saved","已儲存"));
+    }catch(e){ flash(L("Saved in this browser only","只儲存在此瀏覽器")); }
   }, 900);
 }
 
@@ -535,6 +647,7 @@ window.__SRC__ = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 if(!Object.keys(state).length){
   try{ const ls = JSON.parse(localStorage.getItem("raceTrackerState")||"{}"); if(ls && typeof ls==="object") state = ls; }catch(e){}
 }
+applyStatic();
 render();
 
 (async()=>{
@@ -544,9 +657,9 @@ render();
 })();
 </script><div id="cookieBar" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:720px;margin:0 auto;background:#16181d;color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25)">
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px">We use cookies for anonymous usage statistics (Google Analytics) to see how the page is used. No personal data is collected. <a href="privacy.html" style="color:#fca5a5">Privacy policy</a></div>
-    <button id="ckNo" style="font:inherit;font-weight:600;background:transparent;color:#fff;border:1px solid #6b7280;border-radius:8px;padding:6px 12px;cursor:pointer">Decline</button>
-    <button id="ckYes" style="font:inherit;font-weight:600;background:#c8102e;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer">Accept</button>
+    <div style="flex:1;min-width:220px" data-i18n="ck_text">We use cookies for anonymous usage statistics (Google Analytics) to see how the page is used. No personal data is collected. <a href="privacy.html" style="color:#fca5a5">Privacy policy</a></div>
+    <button id="ckNo" data-i18n="ck_no" style="font:inherit;font-weight:600;background:transparent;color:#fff;border:1px solid #6b7280;border-radius:8px;padding:6px 12px;cursor:pointer">Decline</button>
+    <button id="ckYes" data-i18n="ck_yes" style="font:inherit;font-weight:600;background:#c8102e;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer">Accept</button>
   </div>
 </div>
 <script>
@@ -567,6 +680,7 @@ render();
     var g=e.target.closest("#series button"); if(g){ev("series_filter",{series:g.dataset.g});return;}
     var t=e.target.closest("[data-tl]"); if(t){ev("timeline_nav",{step:t.dataset.tl});return;}
   },true);
+  if(window.applyStatic) applyStatic();
   var q=document.getElementById("q"),tm; if(q) q.addEventListener("input",function(){clearTimeout(tm);tm=setTimeout(function(){if(q.value.trim().length>1) ev("search",{search_term:q.value.trim().slice(0,60)});},1200);});
 })();
 </script>
