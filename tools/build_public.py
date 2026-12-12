@@ -4,12 +4,12 @@
 Usage: python3 tools/build_public.py <private_index.html> [out=index.html]
 - removes the owner's personal statuses (every visitor starts blank; picks stay in their browser)
 - removes personal-only races
-- adds link-preview tags, canonical URL, Google Analytics with a consent banner and usage events
+- adds link-preview tags, canonical URL, Google Tag Manager (Google Analytics) with a consent banner and dataLayer usage events
 - refuses to write if the owner's first name appears anywhere
 """
 import re, sys
 
-GA_ID = "G-XXXXXXXXXX"   # Google Analytics measurement ID
+GTM_ID = "GTM-5MZQDCWV"   # Google Tag Manager container (loads Google Analytics)
 SITE = "https://hkmtfa.com/"
 BLOCKED = "al" + "do"      # owner's first name must never appear on the public page
 
@@ -38,9 +38,10 @@ head = f'''<meta property="og:title" content="HK Masters Track and Field">
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
 var __c=null;try{{__c=localStorage.getItem("hkmtfa_consent");}}catch(e){{}}
 gtag("consent","default",{{analytics_storage:__c==="granted"?"granted":"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}});
-gtag("js",new Date());gtag("config","{GA_ID}");
+gtag("js",new Date());
+dataLayer.push({{"gtm.start":new Date().getTime(),event:"gtm.js"}});
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script>
 '''
 s = s.replace('<link rel="icon" href="favicon.ico"', head + '<link rel="icon" href="favicon.ico"', 1)
 
@@ -56,11 +57,11 @@ banner = '''<div id="cookieBar" style="display:none;position:fixed;left:12px;rig
   var bar=document.getElementById("cookieBar"), c=null;
   try{c=localStorage.getItem("hkmtfa_consent");}catch(e){}
   if(!c) bar.style.display="block";
-  function set(v){try{localStorage.setItem("hkmtfa_consent",v);}catch(e){} gtag("consent","update",{analytics_storage:v}); bar.style.display="none";}
+  function set(v){try{localStorage.setItem("hkmtfa_consent",v);}catch(e){} gtag("consent","update",{analytics_storage:v}); dataLayer.push({event:"consent_"+v}); bar.style.display="none";}
   document.getElementById("ckYes").onclick=function(){set("granted");};
   document.getElementById("ckNo").onclick=function(){set("denied");};
   // usage events (no personal data)
-  function ev(n,p){try{gtag("event",n,p||{});}catch(e){}}
+  function ev(n,p){try{var o={event:n};for(var k in (p||{}))o[k]=p[k];dataLayer.push(o);}catch(e){}}
   document.addEventListener("click",function(e){
     var b=e.target.closest(".st button"); if(b){ev("race_status",{race_id:b.dataset.id,status:b.dataset.s});return;}
     var a=e.target.closest("a.rlink"); if(a){ev("race_link",{race:(a.textContent||"").replace(" ↗","").trim().slice(0,80),link_url:a.href});return;}
@@ -73,10 +74,11 @@ banner = '''<div id="cookieBar" style="display:none;position:fixed;left:12px;rig
 })();
 </script>
 '''
+s = s.replace('<body>', '<body>\n<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' + GTM_ID + '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>', 1)
 s = s.replace('</body>', banner + '</body>', 1)
 
 assert '"lcsd-yl":"entered"' not in s, "personal statuses left in page"
 assert not re.search(BLOCKED, s, re.I), "blocked name found: " + str(re.findall(r'.{30}' + BLOCKED + r'.{30}', s, re.I)[:3])
-assert GA_ID != "G-XXXXXXXXXX", "set GA_ID first"
+assert GTM_ID.startswith("GTM-")
 open(out, "w", encoding="utf-8").write(s)
 print("wrote", out)
