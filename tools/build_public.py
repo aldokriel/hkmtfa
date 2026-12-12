@@ -29,7 +29,7 @@ lines = s.split('\n'); lines[1] = re.sub(r'<html[^>]*>', '<html lang="en">', lin
 s = s.replace("<b>Disclaimer:</b> This site does not store your data. Any races you mark stay only in your own browser on your own device; nothing is sent to us.",
               "<b>Disclaimer:</b> We don't collect any personal data. Any races you mark stay only in your own browser on your own device. If you accept cookies, anonymous usage statistics are collected with Google Analytics.", 1)
 
-head = f'''<meta property="og:title" content="HK Masters Track and Field">
+head = f'''<meta property="og:title" content="Hong Kong Masters Track and Field">
 <meta property="og:description" content="Promoting masters athletics in Hong Kong. A planner and collection of masters track and field meets in Hong Kong, mainland China and around the world. Not an entry system.">
 <meta property="og:image" content="{SITE}apple-touch-icon.png">
 <meta property="og:url" content="{SITE}">
