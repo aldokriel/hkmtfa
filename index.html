@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HK Masters Track and Field</title>
+<meta name="description" content="Promoting masters athletics in Hong Kong. A planner and collection of masters track and field meets in Hong Kong, mainland China and around the world. It is not an entry system: enter each competition on the organiser's own website.">
+<meta property="og:title" content="HK Masters Track and Field">
+<meta property="og:description" content="Promoting masters athletics in Hong Kong. A planner and collection of masters track and field meets in Hong Kong, mainland China and around the world. Not an entry system.">
+<meta property="og:image" content="https://hkmtfa.com/apple-touch-icon.png">
+<meta property="og:url" content="https://hkmtfa.com/">
+<link rel="canonical" href="https://hkmtfa.com/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c8102e%22/%3E%20%20%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22/%3E%20%20%3Crect%20x%3D%2216%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-opacity%3D%22.8%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--ink:#16181d;--muted:#6b7280;--line:#e5e7eb;
+  --entered:#15803d;--entered-bg:#dcfce7;
+  --pending:#b45309;--pending-bg:#fef3c7;
+  --considering:#1d4ed8;--considering-bg:#dbeafe;
+  --no:#6b7280;--no-bg:#eceef1;
+  --gd:#b91c1c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.wrap{width:90%;max-width:none;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.pill{padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.controls label{color:var(--muted);font-weight:500}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:7px 12px;font:inherit;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--ink);color:#fff}
+.chk{display:flex;gap:6px;align-items:center;color:var(--ink)}
+#q{flex:1;min-width:220px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);outline:none}
+#q:focus{border-color:#9ca3af}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden}
+section h2{font-size:16px;margin:0;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+section h2 span{font-size:12px;color:var(--muted);font-weight:500}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;padding:9px 12px;background:#fafbfc;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.s-entered{background:#f3fcf6}
+tr.s-pending{background:#fffbeb}
+tr.s-considering{background:#f3f7ff}
+tr.s-no td{color:#a3a8b1}
+tr.past td{opacity:.55}
+.name{font-weight:600}
+td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dow{color:var(--muted);font-size:12px;margin-top:2px}
+td.km{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{background:#fafbfc;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:8px 12px}
+tr.grp .dot{display:inline-block;margin-right:8px;vertical-align:0}
+.v{color:var(--muted);font-size:12px;margin-top:2px}
+.cal{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--entered);text-decoration:none;border:1px solid #bbf7d0;background:#fff;border-radius:6px;padding:3px 8px}
+.cal:hover{background:var(--entered-bg)}
+.cal.considering{color:var(--considering);border-color:#bfdbfe}
+.cal.considering:hover{background:var(--considering-bg)}
+.ser{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:2px 7px;letter-spacing:.03em}
+.ser.wse{background:#fee2e2;color:#b91c1c}
+.ser.lcsd{background:#e0e7ff;color:#3730a3}
+.ser.hkaaa{background:#ccfbf1;color:#0f766e}
+.ser.sam{background:#fef9c3;color:#854d0e}
+.ser.wma{background:#ede9fe;color:#5b21b6}
+.ser.other{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
+.gd{display:inline-block;font-size:10px;font-weight:700;color:var(--gd);border:1px solid #fecaca;background:#fef2f2;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.dl.soon{color:#b91c1c;font-weight:600}
+.dl.closed{color:#9ca3af;text-decoration:line-through}
+.st{display:flex;gap:4px;flex-wrap:nowrap}
+.st button{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 8px;cursor:pointer;white-space:nowrap}
+.st button:hover{border-color:#c4c8cf}
+.st button.on.entered{background:var(--entered-bg);color:var(--entered);border-color:var(--entered)}
+.st button.on.pending{background:var(--pending-bg);color:var(--pending);border-color:var(--pending)}
+.st button.on.considering{background:var(--considering-bg);color:var(--considering);border-color:var(--considering)}
+.st button.on.no{background:var(--no-bg);color:var(--no);border-color:var(--no)}
+.save{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.save.show{opacity:1}
+.foot{color:var(--muted);font-size:12px;margin-top:8px}
+@media (max-width:760px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:3px 0}
+  td[data-l]::before{content:attr(data-l)": ";color:var(--muted);font-size:12px}
+}
+
+/* timeline */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;padding:14px 12px 16px}
+@media (max-width:600px){.wrap{padding:16px 10px 60px}.tl-legend{margin-left:0;width:100%}.tl-weeks div{padding:0 2px 6px;font-size:10px}}
+.tl-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tl-head h2{font-size:16px;margin:0}
+.tl-range{color:var(--muted);font-size:13px}
+.tl-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-left:auto}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px}
+.tl-legend i{width:14px;height:8px;border-radius:3px;display:inline-block}
+.tl-nav{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tl-nav button{border:0;background:#fff;font:inherit;font-size:12px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+.tl-nav button+button{border-left:1px solid var(--line)}
+.tl-nav button:hover{background:#f3f4f6}
+.tl-scroll{overflow-x:auto}
+.tl-grid{position:relative}
+.tl-weeks{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
+.tl-weeks div{font-size:11px;color:var(--muted);padding:0 4px 6px;text-align:center;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden}
+.tl-weeks div b{display:block;color:var(--ink);font-size:11px;font-weight:600}
+.tl-weeks div.cur{background:#fffbeb}
+.tl-body{position:relative;display:grid;grid-template-columns:repeat(6,1fr)}
+.tl-body .col{border-left:1px solid #f0f1f3}
+.tl-body .col.cur{background:#fffbeb}
+.tl-lanes{position:absolute;inset:0;padding:8px 0}
+.tl-bar{position:absolute;height:16px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap;overflow:visible;color:var(--ink);cursor:default;box-sizing:border-box;min-width:8px;margin-top:18px}
+.tl-bar.entered{background:var(--entered-bg);border:1.5px solid var(--entered)}
+.tl-bar.considering{background:var(--considering-bg);border:1.5px dashed var(--considering)}
+.tl-bar.pending{background:var(--pending-bg);border:1.5px dotted var(--pending)}
+.tl-bar .lbl{position:absolute;left:0;bottom:calc(100% + 2px);line-height:14px;max-width:min(70vw,420px);overflow:hidden;text-overflow:ellipsis}
+.tl-bar.flip .lbl{left:auto;right:0;text-align:right}
+.tl-bar.inside .lbl{position:static}
+.tl-today{position:absolute;top:0;bottom:0;width:0;border-left:2px solid #dc2626;z-index:2;pointer-events:none}
+.tl-today span{position:absolute;bottom:2px;left:4px;font-size:10px;font-weight:700;color:#fff;background:#dc2626;border-radius:4px;padding:1px 6px}
+.tl-empty{color:var(--muted);font-size:13px;padding:14px 4px}
+.tl-tip{position:fixed;z-index:50;background:var(--ink);color:#fff;font-size:12px;border-radius:8px;padding:8px 10px;pointer-events:none;max-width:280px;display:none;line-height:1.45}
+.wk{margin-top:16px;border-top:1px solid var(--line)}
+.wk-row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 2px;border-bottom:1px solid #f0f1f3;align-items:start}
+.wk-row.cur{background:#fffbeb}
+.wk-row.empty .wk-lbl{color:#a3a8b1}
+.wk-lbl{font-size:12px;font-weight:600}
+.wk-lbl small{display:block;font-weight:500;color:var(--muted)}
+.wk-ev{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;border-radius:6px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center}
+.chip.entered{background:var(--entered-bg);color:#14532d;border:1px solid #86efac}
+.chip.considering{background:var(--considering-bg);color:#1e3a8a;border:1px dashed #93c5fd}
+.chip.pending{background:var(--pending-bg);color:#78350f;border:1px dotted #f59e0b}
+.chip .st{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.wk-none{font-size:12px;color:#a3a8b1}
+@media (max-width:600px){.wk-row{grid-template-columns:1fr;gap:4px}}
+
+.sched{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.sched-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sched-head h3{font-size:14px;margin:0}
+.sched-head button{margin-left:auto;font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer}
+.sched-head button:hover{background:#f3f4f6}
+#schedText{width:100%;box-sizing:border-box;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fafbfc;color:var(--ink);resize:vertical}
+.sched-note{font-size:11px;color:var(--muted);margin-top:4px}
+.ro .st button:not(.on){display:none}
+.ro .st button.on{cursor:default}
+a.rlink{color:var(--ink);text-decoration:none;border-bottom:1px dotted #9ca3af}
+a.rlink:hover{color:#1d4ed8;border-bottom-color:#1d4ed8}
+a.rlink .ext{font-size:11px;color:#6b7280}
+.lede{font-size:14px;line-height:1.5;color:#374151;margin:4px 0 6px;max-width:760px}
+h1.brand{display:flex;align-items:center;gap:10px}
+h1.brand img{border-radius:8px;flex:none}
+.contact{font-size:13px;color:#374151;margin:0 0 8px}
+.contact a{color:#c8102e;font-weight:600;text-decoration:none}
+.contact a:hover{text-decoration:underline}
+.disclaimer{font-size:12.5px;line-height:1.5;color:#4b5563;background:#fff;border:1px solid var(--line);border-left:3px solid #c8102e;border-radius:8px;padding:8px 12px;margin:6px 0 8px;max-width:760px}
+@media (max-width:600px){.wrap{width:auto}}
+.lede,.disclaimer{max-width:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c8102e%22/%3E%20%20%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22/%3E%20%20%3Crect%20x%3D%2216%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-opacity%3D%22.8%22/%3E%3C/svg%3E" alt="" width="34" height="34">HK Masters Track and Field</h1>
+  <p class="lede">Our aim is to <b>promote masters athletics in Hong Kong</b>. This page is a planner and a collection of <b>masters track &amp; field meets</b> in Hong Kong, mainland China and around the world, so you can see what's coming up and plan your season week by week. <b>This is not an entry system</b>: to enter a competition, use the organiser's own website (tap a race name to open it).</p>
+  <div class="disclaimer"><b>Disclaimer:</b> This site does not store your data. Any races you mark stay only in your own browser on your own device; nothing is sent to us. Meet details are collected from organisers' websites and can change, so always check with the organiser. <b>You must enter every competition yourself</b>, directly with its organiser.</div>
+  <p class="contact">Questions, or know a meet we should add? Email <a href="mailto:info@hkmtfa.com">info@hkmtfa.com</a></p>
+
+  <div class="tl" id="timeline">
+    <div class="tl-head">
+      <h2>Next 6 weeks</h2>
+      <span class="tl-range" id="tlRange"></span>
+      <div class="tl-nav"><button data-tl="-2">‹</button><button data-tl="0">Today</button><button data-tl="2">›</button></div>
+      <div class="tl-legend"><span><i style="background:var(--entered-bg);border:1.5px solid var(--entered)"></i>Entered</span><span><i style="background:var(--pending-bg);border:1.5px dotted var(--pending)"></i>Pending</span><span><i style="background:var(--considering-bg);border:1.5px dashed var(--considering)"></i>Considering</span><span><i style="background:#dc2626;width:2px;height:12px"></i>Today</span></div>
+    </div>
+    <div class="tl-scroll"><div class="tl-grid" id="tlGrid"></div></div>
+    <div class="wk" id="tlWeeks"></div>
+    <div class="sched">
+      <div class="sched-head"><h3>Copy-ready schedule</h3><button id="copySched">Copy</button></div>
+      <textarea id="schedText" readonly="" rows="6"></textarea>
+      <div class="sched-note">All upcoming Entered races, plus Pending races marked "pending" and Considering races marked "tbc". Updates when you change a status.</div>
+    </div>
+  </div>
+  <div class="tl-tip" id="tlTip"></div>
+  <div class="summary" id="summary"></div>
+
+  <div class="controls">
+    <label>Series</label>
+    <div class="seg" id="series">
+      <button data-g="all" class="on">All</button>
+      <button data-g="wse">WSE</button>
+      <button data-g="lcsd">LCSD</button>
+      <button data-g="hkaaa">HKAAA</button>
+      <button data-g="sam">SA Masters</button>
+      <button data-g="wma">WMA</button>
+      <button data-g="other">Others</button>
+    </div>
+    <input type="search" id="q" placeholder="Search races – name, venue, city, district, date…" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="hidePast" checked=""> Hide past</label>
+  </div>
+
+  <div id="tables"></div>
+  <p class="foot">List updated 12 Dec 2026. Your picks are saved in this browser only. WSE = WSE Athletics Open (China/Malaysia, enter via wse.run or the WSE app). LCSD = Hong Kong District Age Group Athletic Meet (enrol via SmartPLAY / district office). HKAAA = Hong Kong, China Association of Athletics Affiliates (hkaaa.com/en/comp.php, track &amp; field only). SA Masters = South African masters calendar (track &amp; field only). WMA = World Masters Athletics championships (world-masters-athletics.org, track &amp; field only). Others = other open / masters meets. GD = Guangdong (easiest from Hong Kong). Distance = approx. straight-line km from Hong Kong to the venue city (0 = in Hong Kong). Deadlines in red close within 7 days. Sources: wse.run/p/match · lcsd.gov.hk District Age Group Competitions · hkaaa.com/en/comp.php · tcaa.com.hk.</p>
+</div>
+<div class="save" id="save">Saved</div>
+
+<script id="state" type="application/json">{}</script>
+<script>
+const RACES = [
+ // WSE
+ {id:"wse-sjz",g:"wse",d:"2026-11-07",dt:"7 Nov",n:"Shijiazhuang",v:"Yutong International Sports Center, Hebei",dl:"2026-11-01"},
+ {id:"wse-ly",g:"wse",d:"2026-11-07",dt:"7 Nov",n:"Luoyang",v:"Luoyang Olympic Sports Center, Henan",dl:"2026-11-01"},
+ {id:"wse-cd",g:"wse",d:"2026-11-07",dt:"7 Nov",n:"Chengdu",v:"Sichuan Urban Vocational College",dl:"2026-11-01"},
+ {id:"wse-km",g:"wse",d:"2026-11-14",dt:"14 Nov",n:"Kunming",v:"Kunming ETDZ Cultural & Sports Center",dl:"2026-11-04"},
+ {id:"wse-hz",g:"wse",d:"2026-11-14",dt:"14–15 Nov",n:"Hangzhou",v:"Xiaoshan Sports Center",dl:"2026-11-04"},
+ {id:"wse-xa",g:"wse",d:"2026-11-21",dt:"21 Nov",n:"Xi'an",v:"Shaanxi Provincial Stadium",dl:"2026-11-11"},
+ {id:"wse-nc",g:"wse",d:"2026-11-21",dt:"21 Nov",n:"Nanchang",v:"Jiangxi Olympic Sports Center",dl:"2026-11-11"},
+ {id:"wse-gz1",g:"wse",d:"2026-11-22",dt:"22 Nov",n:"Guangzhou",v:"Guangzhou City University of Technology",dl:"2026-11-12",gd:1},
+ {id:"wse-zmd",g:"wse",d:"2026-11-28",dt:"28 Nov",n:"Zhumadian",v:"Zhumadian Sports Center, Henan",dl:"2026-11-18"},
+ {id:"wse-qz",g:"wse",d:"2026-11-28",dt:"28 Nov",n:"Quanzhou",v:"Quanzhou Normal University, 2nd field",dl:"2026-11-18"},
+ {id:"wse-ls",g:"wse",d:"2026-11-28",dt:"28 Nov",n:"Lishui",v:"Lishui Fitness Center, Zhejiang",dl:"2026-11-19"},
+ {id:"wse-jh",g:"wse",d:"2026-12-05",dt:"5 Dec",n:"Malaysia (Johor)",v:"Educity Sports Complex, Iskandar Puteri",dl:"2026-11-26"},
+ {id:"wse-wh",g:"wse",d:"2026-12-05",dt:"5 Dec",n:"Wuhan",v:"Wuhan Polytechnic Univ., Jinyinhu Campus",dl:"2026-11-25"},
+ {id:"wse-chz",g:"wse",d:"2026-12-05",dt:"5 Dec",n:"Chenzhou",v:"Olympic Sports Center, Hunan",dl:"2026-11-26"},
+ {id:"wse-my",g:"wse",d:"2026-12-05",dt:"5 Dec",n:"Mianyang",v:"Nanhe Sports Center, Sichuan",dl:"2026-11-26"},
+ {id:"wse-sh",g:"wse",d:"2026-12-12",dt:"12–13 Dec",n:"Shanghai",v:"Minhang District Stadium",dl:"2026-12-02"},
+ {id:"wse-nn",g:"wse",d:"2026-12-13",dt:"13 Dec",n:"Nanning",v:"Guangxi Sports Center Stadium",dl:"2026-12-02"},
+ {id:"wse-sg",g:"wse",d:"2026-12-13",dt:"13 Dec",n:"Shaoguan",v:"Xihe Sports Center, Guangdong",dl:"2026-12-03",gd:1},
+ {id:"wse-gz2",g:"wse",d:"2026-12-19",dt:"19 Dec",n:"Guangzhou",v:"Huangpu Sports Center",dl:"2026-12-13",gd:1},
+ {id:"wse-ganz",g:"wse",d:"2026-12-19",dt:"19 Dec",n:"Ganzhou",v:"Ganzhou National Fitness Center, Jiangxi",dl:"2026-12-13"},
+ {id:"wse-xm",g:"wse",d:"2026-12-26",dt:"26–27 Dec",n:"Cross-Strait Xiamen Haicang Challenge",v:"Xiamen Haicang Sports Centre",dl:"2026-12-16"},
+ {id:"wse-nj",g:"wse",d:"2026-12-26",dt:"26 Dec",n:"Nanjing",v:"Ledongli Jiangning Digital Sports Center",dl:"2026-12-16"},
+ {id:"wse-cq",g:"wse",d:"2026-12-26",dt:"26 Dec",n:"Chongqing",v:"Jiangjin District Stadium",dl:"2026-12-16"},
+ {id:"wse-fs",g:"wse",d:"2027-01-02",dt:"2 Jan 2027",n:"Foshan",v:"Gaoming Sports Center",dl:"2026-12-23",gd:1},
+ {id:"wse-wz",g:"wse",d:"2027-01-09",dt:"9 Jan 2027",n:"Wenzhou",v:"Ouhai Olympic Sports Center",dl:"2027-01-01"},
+ {id:"wse-ty",g:"wse",d:"2027-03-13",dt:"13–14 Mar 2027",n:"Taiyuan",v:"Shanxi Sports Center Red Lantern Stadium",dl:"2027-03-01"},
+ {id:"wse-jn",g:"wse",d:"2027-03-20",dt:"20–21 Mar 2027",n:"Jinan",v:"Shandong Provincial Sports Center",dl:"2027-03-10"},
+ {id:"wse-finals-2027",g:"wse",d:"2027-01-22",n:"WSE Asia-Pacific Annual Grand Finals",v:"Shunde Desheng Sports Center, Foshan",dl:"2027-01-12",gd:1},
+ {id:"wse-qionghai",g:"wse",d:"2027-01-02",n:"Qionghai (Hainan)",v:"Qionghai Cultural and Sports Center, Hainan",dl:"2026-12-23"},
+ {id:"wse-yuxi",g:"wse",d:"2027-01-02",n:"Yuxi",v:"Yuxi Plateau Sports Center (sub-stadium), Yunnan",dl:"2026-12-23"},
+ {id:"wse-cd2",g:"wse",d:"2027-01-09",n:"Chengdu",v:"Shuangliu Sports Center, Chengdu",dl:"2026-12-31"},
+ {id:"wse-huizhou",g:"wse",d:"2027-01-10",n:"Huizhou",v:"Phoenix Sports Field, Huizhou Technician College",dl:"2027-01-01",gd:1},
+ {id:"wse-gz3",g:"wse",d:"2027-02-20",n:"Guangzhou",v:"Guangzhou University Town Sports Center",dl:"2027-02-10",gd:1},
+ {id:"wse-zz",g:"wse",d:"2027-02-27",n:"Zhengzhou",v:"Zhengzhou Olympic Sports Center, Henan",dl:"2027-02-17"},
+ {id:"wse-yulin",g:"wse",d:"2027-02-27",n:"Yulin",v:"Yulin Sports Center Stadium, Guangxi",dl:"2027-02-17"},
+ {id:"wse-km2",g:"wse",d:"2027-02-27",n:"Kunming",v:"Kunming Sports Center Stadium",dl:"2027-02-07"},
+ {id:"wse-cq2",g:"wse",d:"2027-03-06",n:"Chongqing",v:"Datianwan National Fitness Center, Chongqing",dl:"2027-02-24"},
+ {id:"wse-qd",g:"wse",d:"2027-03-06",n:"Qingdao",v:"Qingdao Citizen Fitness Center, Shandong",dl:"2027-02-25"},
+ {id:"wse-bengbu",g:"wse",d:"2027-03-13",n:"Bengbu",v:"Bengbu Olympic Sports Center, Anhui",dl:"2027-03-03"},
+ {id:"wse-sz",g:"wse",d:"2027-03-13",n:"Shenzhen",v:"Honghuashan Sports Center, Guangming, Shenzhen",dl:"2027-03-03",gd:1},
+ {id:"wse-xa2",g:"wse",d:"2027-03-20",n:"Xi'an",v:"Shaanxi Provincial Stadium",dl:"2027-03-10"},
+ {id:"wse-lz",g:"wse",d:"2027-03-27",n:"Lanzhou",v:"Lanzhou Olympic Sports Center, Gansu",dl:"2027-03-17"},
+ {id:"wse-gz4",g:"wse",d:"2027-03-27",n:"Guangzhou",v:"Huadu District Sports Center, Guangzhou",dl:"2027-03-17",gd:1},
+ {id:"wse-urumqi",g:"wse",d:"2027-04-03",n:"Urumqi",v:"Urumqi Olympic Sports Center Stadium",dl:"2027-03-25"},
+ {id:"wse-suqian",g:"wse",d:"2027-04-04",n:"Suqian",v:"Suqian Olympic Sports Center, Jiangsu",dl:"2027-03-25"},
+ {id:"wse-dalian",g:"wse",d:"2027-04-10",n:"Dalian",v:"Dalian Sports Center Stadium, Liaoning",dl:"2027-04-01"},
+ {id:"wse-shenyang",g:"wse",d:"2027-04-17",n:"Shenyang",v:"Shenhe District Cultural & Sports Center, Shenyang",dl:"2027-04-07"},
+ {id:"wse-bj",g:"wse",d:"2027-04-24",n:"Beijing",v:"Beijing Chaoyang Sports Center",dl:"2027-04-14"},
+ {id:"wse-handan",g:"wse",d:"2027-05-09",n:"Handan",v:"Handan Sports Center, Hebei",dl:"2027-05-01"},
+ {id:"wse-hz2",g:"wse",d:"2027-05-15",n:"Hangzhou",v:"Xiaoshan Sports Center, Hangzhou",dl:"2027-05-05"},
+ {id:"wse-liaocheng",g:"wse",d:"2027-04-10",n:"Liaocheng",v:"Shandong Liaocheng Sports Park",dl:"2027-04-01"},
+ // LCSD
+ {id:"lcsd-wts",g:"lcsd",d:"2026-11-01",dt:"Sun 1 Nov",n:"Wong Tai Sin",e:"See prospectus"},
+ {id:"lcsd-yl",g:"lcsd",d:"2026-11-07",dt:"Sat–Sun 7–8 Nov",n:"Yuen Long",e:"See prospectus"},
+ {id:"lcsd-sk",g:"lcsd",d:"2026-11-08",dt:"Sun 8 Nov",n:"Sai Kung",e:"See prospectus"},
+ {id:"lcsd-north",g:"lcsd",d:"2026-11-14",dt:"Sat–Sun 14–15 Nov",n:"North",e:"See prospectus"},
+ {id:"lcsd-wc",g:"lcsd",d:"2026-11-15",dt:"Sun 15 Nov",n:"Wanchai",e:"See prospectus"},
+ {id:"lcsd-ssp",g:"lcsd",d:"2026-11-15",dt:"Sun 15 Nov",n:"Sham Shui Po",e:"See prospectus"},
+ {id:"lcsd-st",g:"lcsd",d:"2026-11-15",dt:"Sun 15 Nov",n:"Sha Tin",e:"See prospectus"},
+ {id:"lcsd-kt",g:"lcsd",d:"2026-11-15",dt:"Sun 15 Nov",n:"Kwai Tsing",e:"See prospectus"},
+ {id:"lcsd-tm",g:"lcsd",d:"2026-11-21",dt:"Sat–Sun 21–22 Nov",n:"Tuen Mun",e:"See prospectus"},
+ {id:"lcsd-east",g:"lcsd",d:"2026-11-22",dt:"Sun 22 Nov",n:"Eastern",e:"See prospectus"},
+ {id:"lcsd-kc",g:"lcsd",d:"2026-11-22",dt:"Sun 22 Nov",n:"Kowloon City",e:"See prospectus"},
+ {id:"lcsd-tw",g:"lcsd",d:"2026-11-22",dt:"Sun 22 Nov",n:"Tsuen Wan",e:"See prospectus"},
+ {id:"lcsd-south",g:"lcsd",d:"2026-12-06",dt:"Sun 6 Dec",n:"Southern",e:"See prospectus"},
+ {id:"lcsd-ytm",g:"lcsd",d:"2026-12-06",dt:"Sun 6 Dec",n:"Yau Tsim Mong",e:"8–14 Oct (closed)"},
+ {id:"lcsd-tp",g:"lcsd",d:"2026-12-13",dt:"Sun 13 Dec",n:"Tai Po",e:"See prospectus"},
+ {id:"lcsd-kwt",g:"lcsd",d:"2027-02-21",dt:"Sun 21 Feb 2027",n:"Kwun Tong",e:"8–14 Dec 2026"},
+ // HKAAA
+ {id:"hkaaa-masters11",g:"hkaaa",d:"2026-11-21",dt:"Sat–Sun 21–22 Nov",n:"11th Hong Kong Masters Athletics Championships",v:"Tseung Kwan O Sports Ground",e:"See regulations · fee payment notice issued 14 Oct"},
+ {id:"hkaaa-familymax",g:"hkaaa",d:"2026-11-15",dt:"Sun 15 Nov",n:"HZMB Half Marathon 2026 – Family MAX Fun Athletics",v:"AsiaWorld-Expo",e:"Closed 14 Oct (noon)"},
+ {id:"hkaaa-preseason-2027",g:"hkaaa",d:"2027-01-09",n:"Pre-season Athletics Trial cum Relay Carnival 2027",v:"Wan Chai Sports Ground",e:"Entries open – apply online (deadline in regulations)"},
+ // Other
+ {id:"tcaa-citizens-l1-2027",g:"other",d:"2027-02-14",n:"TCAA Citizens' Athletics Championships – Leg 1",v:"Wan Chai Sports Ground",e:"Deadline 19 Dec 2026 (or when full)"},
+ // SA Masters (South African masters calendar)
+ {id:"sam-kakamas-2027",g:"sam",d:"2027-01-22",n:"HMO Kleure Atletiek",v:"Hoërskool Martin Oosthuizen, Kakamas",e:"See organiser"},
+ {id:"sam-gn-2027",g:"sam",d:"2027-03-12",n:"GN Masters Champs",v:"Pilditch Stadium, Pretoria",e:"See organiser"},
+ {id:"sam-cg-2027",g:"sam",d:"2027-04-03",n:"CG Masters Champs",v:"Germiston Stadium, Germiston",e:"See organiser"},
+ {id:"sam-sama-2027",g:"sam",d:"2027-04-29",n:"SAMA Champs",v:"Greenpoint Stadium, Cape Town",e:"See SAMA"},
+ {id:"sam-africa-2027",g:"sam",d:"2027-11-10",n:"Africa Masters Champs",v:"Pilditch Stadium, Pretoria",e:"See organiser"},
+ // International masters championships
+ {id:"oceania-masters-2027",g:"wma",d:"2027-01-27",n:"Oceania Masters Athletics Regional Champs",v:"Ngā Puna Wai Sports Hub, Christchurch, NZ",e:"See WMA page"},
+ {id:"wma-indoors-2027",g:"wma",d:"2027-03-18",n:"WMA Indoor Championships",v:"Alachua County Sports & Events Center, Gainesville, Florida, USA",e:"See WMA page"},
+ {id:"european-stadia-2027",g:"wma",d:"2027-08-11",n:"European Masters Stadia Championships",v:"Harju Stadium, Jyväskylä, Finland",e:"See WMA page"},
+ {id:"south-american-masters-2027",g:"wma",d:"2027-11-21",n:"South American Masters Championship",v:"Estadio Félix Capriles, Cochabamba, Bolivia",e:"See WMA page"},
+ {id:"european-indoor-2028",g:"wma",d:"2028-03-23",n:"European Masters Athletics Indoor Championships",v:"Crownpoint Stadium, Glasgow, Scotland",e:"See WMA page"},
+ {id:"wma-2028",g:"wma",d:"2028-08-01",n:"WMA Stadia Championships",v:"Breda, Netherlands",e:"Dates still to be confirmed",tbd:"Aug-2028"},
+ {id:"wma-2030",g:"wma",d:"2030-06-08",n:"WMA Stadia Championships",v:"Houston, Texas, USA",e:"See WMA page"},
+ {id:"tcaa-relay-2026",g:"other",d:"2026-11-28",n:"TCAA Relay",v:"Tsing Yi Sports Ground",e:"Confirmed"},
+ {id:"thai-masters-2027",g:"other",d:"2027-01-29",dt:"Fri–Sun 29–31 Jan 2027",n:"Thailand Masters",v:"Phetchabun, Thailand",e:"Check with organiser"},
+];
+const ENDS = {"european-stadia-2027":"2027-08-21","south-american-masters-2027":"2027-11-28","european-indoor-2028":"2028-03-30","wse-finals-2027":"2027-01-24","wse-gz3":"2027-02-21","wse-km2":"2027-02-28","wse-cq2":"2027-03-07","wse-qd":"2027-03-07","wse-sz":"2027-03-14","wse-xa2":"2027-03-21","wse-lz":"2027-03-28","wse-dalian":"2027-04-11","wse-shenyang":"2027-04-18","wse-bj":"2027-04-25","wse-hz2":"2027-05-16","sam-kakamas-2027":"2027-01-23","sam-gn-2027":"2027-03-13","sam-sama-2027":"2027-05-01","sam-africa-2027":"2027-11-13","oceania-masters-2027":"2027-01-31","wma-indoors-2027":"2027-03-26","wma-2030":"2030-06-20","thai-masters-2027":"2027-01-31", "wse-hz": "2026-11-15", "wse-sh": "2026-12-13", "wse-ty": "2027-03-14", "wse-jn": "2027-03-21", "lcsd-yl": "2026-11-08", "lcsd-north": "2026-11-15", "lcsd-tm": "2026-11-22", "hkaaa-masters11": "2026-11-22"};
+const COORDS = {"european-stadia-2027":[62.24,25.75],"south-american-masters-2027":[-17.39,-66.16],"european-indoor-2028":[55.85,-4.21],"wse-liaocheng":[36.45,115.98],"wse-finals-2027":[22.84,113.25],"wse-qionghai":[19.25,110.47],"wse-yuxi":[24.35,102.54],"wse-cd2":[30.57,103.92],"wse-huizhou":[23.11,114.42],"wse-gz3":[23.05,113.38],"wse-zz":[34.75,113.62],"wse-yulin":[22.65,110.18],"wse-km2":[25.04,102.71],"wse-cq2":[29.55,106.53],"wse-qd":[36.07,120.38],"wse-bengbu":[32.92,117.39],"wse-sz":[22.75,113.94],"wse-xa2":[34.34,108.94],"wse-lz":[36.06,103.83],"wse-gz4":[23.4,113.22],"wse-urumqi":[43.83,87.62],"wse-suqian":[33.96,118.28],"wse-dalian":[38.91,121.61],"wse-shenyang":[41.8,123.43],"wse-bj":[39.92,116.46],"wse-handan":[36.61,114.49],"wse-hz2":[30.18,120.26],"sam-kakamas-2027":[-28.77,20.62],"sam-gn-2027":[-25.75,28.19],"sam-cg-2027":[-26.22,28.17],"sam-sama-2027":[-33.92,18.42],"sam-africa-2027":[-25.75,28.19],"oceania-masters-2027":[-43.53,172.62],"wma-indoors-2027":[29.65,-82.32],"wma-2028":[51.59,4.78],"wma-2030":[29.76,-95.37],"wse-sjz":[38.04,114.51],"wse-ly":[34.62,112.45],"wse-cd":[30.66,104.07],"wse-km":[24.88,102.83],"wse-hz":[30.18,120.26],"wse-xa":[34.34,108.94],"wse-nc":[28.68,115.86],"wse-gz1":[23.13,113.26],"wse-zmd":[32.98,114.02],"wse-qz":[24.87,118.68],"wse-ls":[28.45,119.92],"wse-jh":[1.42,103.63],"wse-wh":[30.59,114.31],"wse-chz":[25.77,113.01],"wse-my":[31.47,104.68],"wse-sh":[31.11,121.38],"wse-nn":[22.82,108.32],"wse-sg":[24.81,113.6],"wse-gz2":[23.11,113.46],"wse-ganz":[25.83,114.93],"wse-xm":[24.48,118.03],"wse-nj":[31.95,118.84],"wse-cq":[29.29,106.26],"wse-fs":[22.9,112.89],"wse-wz":[28.0,120.67],"wse-ty":[37.87,112.55],"wse-jn":[36.65,117.12],"thai-masters-2027":[16.42,101.16]};
+const HK = [22.32,114.17];
+function distKm(r){
+  const c = COORDS[r.id]; if(!c) return 0; // Hong Kong events
+  const R=6371, rad=x=>x*Math.PI/180;
+  const dLat=rad(c[0]-HK[0]), dLon=rad(c[1]-HK[1]);
+  const a=Math.sin(dLat/2)**2+Math.cos(rad(HK[0]))*Math.cos(rad(c[0]))*Math.sin(dLon/2)**2;
+  return Math.round(2*R*Math.asin(Math.sqrt(a))/10)*10;
+}
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function fmtDate(r){
+  if(r.tbd) return {top:r.tbd, dow:"dates TBD"};
+  const start=new Date(r.d+"T12:00:00Z"), end=new Date((ENDS[r.id]||r.d)+"T12:00:00Z");
+  const days=[]; for(let d=new Date(start); d<=end; d.setUTCDate(d.getUTCDate()+1)) days.push(new Date(d));
+  const join = a => a.length<=1 ? a.join("") : a.slice(0,-1).join(",")+"&"+a[a.length-1];
+  const last=days[days.length-1];
+  let top;
+  if(days.length===1 || days.every(d=>d.getUTCMonth()===last.getUTCMonth())){
+    top = (days.length>2 ? String(days[0].getUTCDate()).padStart(2,"0")+"&"+String(last.getUTCDate()).padStart(2,"0") : join(days.map(d=>String(d.getUTCDate()).padStart(2,"0"))))
+          + "-" + MON[last.getUTCMonth()] + "-" + last.getUTCFullYear();
+  } else {
+    top = String(days[0].getUTCDate()).padStart(2,"0")+"-"+MON[days[0].getUTCMonth()]+"&"+String(last.getUTCDate()).padStart(2,"0")+"-"+MON[last.getUTCMonth()]+"-"+last.getUTCFullYear();
+  }
+  const dow = days.length>2 ? DOW[days[0].getUTCDay()]+"–"+DOW[last.getUTCDay()] : join(days.map(d=>DOW[d.getUTCDay()]));
+  return {top, dow};
+}
+const LINKS = {"oceania-masters-2027":"https://world-masters-athletics.org/championships/2027-oceania-masters-athletics-regional-championships/","wma-indoors-2027":"https://world-masters-athletics.org/championships/2027-world-masters-athletics-indoor-championship/","european-stadia-2027":"https://world-masters-athletics.org/championships/2027-european-stadia-championships/","south-american-masters-2027":"https://world-masters-athletics.org/championships/2027-south-american-masters-championship/","european-indoor-2028":"https://world-masters-athletics.org/championships/2028-european-masters-athletics-indoor-championships/","wma-2028":"https://world-masters-athletics.org/championships/2028-world-masters-athletics-stadia-championships/","wma-2030":"https://world-masters-athletics.org/championships/2030-world-masters-athletics-stadia-championships/","wse-finals-2027":"https://www.wse.run/p/matchDetail?id=413","wse-gz2":"https://www.wse.run/p/matchDetail?id=487","wse-ganz":"https://www.wse.run/p/matchDetail?id=494","wse-xm":"https://www.wse.run/p/matchDetail?id=512","wse-nj":"https://www.wse.run/p/matchDetail?id=480","wse-cq":"https://www.wse.run/p/matchDetail?id=490","wse-fs":"https://www.wse.run/p/matchDetail?id=516","wse-qionghai":"https://www.wse.run/p/matchDetail?id=523","wse-yuxi":"https://www.wse.run/p/matchDetail?id=529","wse-wz":"https://www.wse.run/p/matchDetail?id=515","wse-cd2":"https://www.wse.run/p/matchDetail?id=532","wse-huizhou":"https://www.wse.run/p/matchDetail?id=537","wse-gz3":"https://www.wse.run/p/matchDetail?id=524","wse-yulin":"https://www.wse.run/p/matchDetail?id=533","wse-km2":"https://www.wse.run/p/matchDetail?id=525","wse-zz":"https://www.wse.run/p/matchDetail?id=517","wse-cq2":"https://www.wse.run/p/matchDetail?id=526","wse-qd":"https://www.wse.run/p/matchDetail?id=522","wse-bengbu":"https://www.wse.run/p/matchDetail?id=531","wse-sz":"https://www.wse.run/p/matchDetail?id=527","wse-ty":"https://www.wse.run/p/matchDetail?id=520","wse-xa2":"https://www.wse.run/p/matchDetail?id=528","wse-jn":"https://www.wse.run/p/matchDetail?id=475","wse-lz":"https://www.wse.run/p/matchDetail?id=536","wse-gz4":"https://www.wse.run/p/matchDetail?id=521","wse-urumqi":"https://www.wse.run/p/matchDetail?id=530","wse-suqian":"https://www.wse.run/p/matchDetail?id=544","wse-liaocheng":"https://www.wse.run/p/matchDetail?id=549","wse-dalian":"https://www.wse.run/p/matchDetail?id=534","wse-shenyang":"https://www.wse.run/p/matchDetail?id=535","wse-bj":"https://www.wse.run/p/matchDetail?id=548","wse-handan":"https://www.wse.run/p/matchDetail?id=545","wse-hz2":"https://www.wse.run/p/matchDetail?id=547","hkaaa-masters11":"https://hkaaa.com/en/comp_details.php?id=295","hkaaa-familymax":"https://hkaaa.com/en/comp_details.php?id=296","hkaaa-preseason-2027":"https://hkaaa.com/en/comp_details.php?id=301","tcaa-citizens-l1-2027":"http://www.tcaa.com.hk/51tcaaoac/","tcaa-relay-2026":"http://www.tcaa.com.hk/tf-latestnews/"};
+const SERIES_LINK = {wma:"https://world-masters-athletics.org/championships/",wse:"https://www.wse.run/p/match",lcsd:"https://www.lcsd.gov.hk/clpss/en/webApp/Dagc.do?searchFormPath=%2FwebApp%2FDagc&act=009&dist=ALL&pageNo=1",hkaaa:"https://hkaaa.com/en/comp.php"};
+function linkOf(r){ return LINKS[r.id] || SERIES_LINK[r.g] || ""; }
+const SERIES = {wse:"WSE",lcsd:"LCSD",hkaaa:"HKAAA",sam:"SA Masters",wma:"WMA",other:"Others"};
+const ST = [["entered","Entered"],["pending","Pending"],["considering","Considering"],["no","Not entered"]];
+const LABEL_OF = {entered:"Entered",pending:"Pending",considering:"Considering"};
+const RANK = {entered:0,pending:1,considering:2,no:3};
+const COLORS = {entered:"var(--entered)",pending:"var(--pending)",considering:"var(--considering)",no:"var(--no)"};
+
+let state = {};
+try { state = JSON.parse(document.getElementById("state").textContent) || {}; } catch(e){ state = {}; }
+let series = "all";
+let artifactApi = null, timer = null;
+
+function today(){ const t=new Date(); return t.toISOString().slice(0,10); }
+function daysTo(d){ return Math.round((new Date(d+"T23:59:59+08:00") - new Date())/86400000); }
+
+function render(){
+  renderTimeline();
+  renderSchedule();
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const hidePast = document.getElementById("hidePast").checked;
+  const t = today();
+  // summary
+  const counts = {entered:0,pending:0,considering:0,no:0};
+  RACES.forEach(r=>{ counts[state[r.id]||"no"]++; });
+  document.getElementById("summary").innerHTML = ST.map(([k,l])=>
+    `<div class="pill"><span class="dot" style="background:${COLORS[k]}"></span>${l}: ${counts[k]}</div>`).join("");
+
+  let prev = null;
+  const LABEL = Object.fromEntries(ST);
+  const rows = RACES.filter(r=>{
+      const s = state[r.id]||"no";
+      if(series!=="all" && r.g!==series) return false;
+      if(hidePast && r.d < t) return false;
+      if(q){ const hay = [r.n, r.v, r.e, fmtDate(r).top, fmtDate(r).dow, SERIES[r.g], r.g==="lcsd"?"district hong kong":"", r.gd?"guangdong":""].join(" ").toLowerCase(); if(!q.split(/\s+/).every(w=>hay.includes(w))) return false; }
+      return true;
+    }).sort((a,b)=>(RANK[state[a.id]||"no"]-RANK[state[b.id]||"no"]) || a.d.localeCompare(b.d)).map(r=>{
+      const s = state[r.id]||"no";
+      const past = r.d < t;
+      const hdr = s!==prev ? `<tr class="grp"><td colspan="6"><span class="dot" style="background:${COLORS[s]}"></span>${LABEL[s]}</td></tr>` : "";
+      prev = s;
+      const btns = `<div class="st">${ST.map(([k,l])=>`<button class="${k}${s===k?" on "+k:""}" data-id="${r.id}" data-s="${k}">${l}</button>`).join("")}</div>`;
+      let entry;
+      if(r.g==="wse"){
+        const dd = daysTo(r.dl);
+        const cls = dd<0?"closed":(dd<=7?"soon":"");
+        entry = `<span class="dl ${cls}">Deadline ${new Date(r.dl+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"})}${dd>=0&&dd<=7?` (${dd}d)`:""}</span>`;
+      } else entry = r.g==="lcsd" ? `Enrolment: ${r.e}` : r.e;
+      const venue = r.v || "Hong Kong · district meet";
+      const name = r.g==="lcsd" ? r.n + " District" : r.n;
+      return hdr + `<tr class="${s?"s-"+s:""}${past?" past":""}"><td data-l="Date" class="date">${fmtDate(r).top}<div class="dow">(${fmtDate(r).dow})</div></td><td data-l="Series"><span class="ser ${r.g}">${SERIES[r.g]}</span></td><td data-l="Race">${linkOf(r)?`<a class="name rlink" href="${linkOf(r)}" target="_blank" rel="noopener" title="Open competition details">${name} <span class="ext">↗</span></a>`:`<span class="name">${name}</span>`}${r.gd?'<span class="gd">GD</span>':""}<div class="v">${venue}</div>${(s==="entered"||s==="considering")&&!r.tbd?`<a class="cal ${s}" href="${calLink(r,s)}" target="_blank" rel="noopener">📅 Add to Google Calendar</a>`:""}</td><td data-l="Distance" class="km">${distKm(r)===0?"0 km":"~"+distKm(r).toLocaleString()+" km"}</td><td data-l="Entry">${entry}</td><td>${btns}</td></tr>`;
+    }).join("");
+  const empty = `<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px">No races match</td></tr>`;
+  document.getElementById("tables").innerHTML = `<section><table><thead><tr><th>Date</th><th>Series</th><th>Race</th><th title="Approx. straight-line distance from Hong Kong">Distance</th><th>Entry</th><th>Status</th></tr></thead><tbody>${rows||empty}</tbody></table></section>`;
+}
+
+function calLink(r,s){
+  const fmt = d => d.replace(/-/g,"");
+  const end = new Date((ENDS[r.id]||r.d)+"T12:00:00Z"); end.setUTCDate(end.getUTCDate()+1);
+  const endStr = end.toISOString().slice(0,10);
+  const name = r.g==="lcsd" ? `LCSD District Age Group Athletic Meet – ${r.n}` : (r.g==="wse" ? `WSE Athletics Open – ${r.n}` : r.n);
+  const loc = r.v || `${r.n} District, Hong Kong`;
+  const details = `${SERIES[r.g]} · ${fmtDate(r).top} (${fmtDate(r).dow})` + (r.dl ? `\nEntry deadline: ${r.dl}` : (r.e ? `\nEntry: ${r.e}` : "")) + "\nFrom Track & Field Race Tracker";
+  const q = new URLSearchParams({action:"TEMPLATE",text:(s==="considering"?"(Considering) ":"")+name,dates:`${fmt(r.d)}/${fmt(endStr)}`,location:loc,details});
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
+
+
+// ---------- 3-month timeline (Entered + Considering) ----------
+let tlShift = 0; // weeks
+const DAY = 86400000;
+function hkToday(){ const t=new Date(Date.now()+8*3600000); return new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())); }
+const iso = d => d.toISOString().slice(0,10);
+const ddmmm = d => String(d.getUTCDate()).padStart(2,"0")+"-"+MON[d.getUTCMonth()];
+function renderTimeline(){
+  const today = hkToday();
+  const mon = new Date(today - ((today.getUTCDay()+6)%7)*DAY); // Monday this week
+  const start = new Date(+mon + tlShift*7*DAY);
+  const WEEKS = 6, span = WEEKS*7;
+  const end = new Date(+start + span*DAY); // exclusive
+  document.getElementById("tlRange").textContent = `${ddmmm(start)}-${start.getUTCFullYear()} to ${ddmmm(new Date(+end-DAY))}-${new Date(+end-DAY).getUTCFullYear()} · week by week`;
+  const evs = RACES.filter(r=>{ const s=state[r.id]; return (s==="entered"||s==="pending"||s==="considering") && !r.tbd; })
+    .map(r=>({r, s:state[r.id], a:new Date(r.d+"T00:00:00Z"), b:new Date((ENDS[r.id]||r.d)+"T00:00:00Z")}))
+    .filter(e=> e.b >= start && e.a < end)
+    .sort((x,y)=>x.a-y.a);
+  const curWk = Math.floor((today - start)/DAY/7);
+  // header
+  let head = '<div class="tl-weeks">';
+  for(let w=0; w<WEEKS; w++){
+    const ws=new Date(+start+w*7*DAY);
+    const showMonth = w===0 || ws.getUTCDate()<=7;
+    head += `<div class="${w===curWk?"cur":""}"><b>Wk ${w+1}</b>${ddmmm(ws)}</div>`;
+  }
+  head += '</div>';
+  // lanes: one per event, labels to the right of the bar
+  const LANE = 40, h = Math.max(1,evs.length)*LANE + 28;
+  let bars = "";
+  evs.forEach((e,i)=>{
+    const a = Math.max(0,(e.a-start)/DAY), b = Math.min(span,(e.b-start)/DAY+1);
+    const left = a/span*100, width = (b-a)/span*100;
+    const f = fmtDate(e.r);
+    const tip = `${esc(e.r.n)}${e.r.g==="lcsd"?" District":""}<br>${f.top} (${f.dow})<br>${esc(e.r.v||"Hong Kong")}<br>${SERIES[e.r.g]} · ${LABEL_OF[e.s]}`;
+    const name = (e.r.g==="lcsd"? "LCSD "+e.r.n : e.r.g==="wse" ? "WSE "+e.r.n : e.r.n);
+    bars += `<div class="tl-bar ${e.s}${left+width/2>55?" flip":""}" style="left:${left}%;width:${width}%;top:${8+i*LANE}px" data-tip="${tip.replace(/"/g,"&quot;")}"><span class="lbl">${esc(name)} · ${ddmmm(e.a)}</span></div>`;
+  });
+  let cols = ""; for(let w=0; w<WEEKS; w++) cols += `<div class="col ${w===curWk?"cur":""}"></div>`;
+  const tPos = (today - start)/DAY + 0.5;
+  const todayLine = (tPos>=0 && tPos<=span) ? `<div class="tl-today" style="left:${tPos/span*100}%"><span>Today</span></div>` : "";
+  document.getElementById("tlGrid").innerHTML = head + `<div class="tl-body" style="height:${h}px">${cols}<div class="tl-lanes">${bars}</div>${todayLine}</div>` + (evs.length?"":'<div class="tl-empty">No races marked Entered, Pending or Considering in these 6 weeks.</div>');
+  // week-by-week breakdown
+  let wk = "";
+  for(let w=0; w<WEEKS; w++){
+    const ws=new Date(+start+w*7*DAY), we=new Date(+ws+6*DAY);
+    const inWk = evs.filter(e=> e.a<=we && e.b>=ws);
+    const away = w-curWk;
+    const rel = away===0?"This week":away===1?"Next week":away>1?`In ${away} weeks`:away===-1?"Last week":`${-away} weeks ago`;
+    wk += `<div class="wk-row ${w===curWk?"cur":""} ${inWk.length?"":"empty"}"><div class="wk-lbl">Wk ${w+1}: ${ddmmm(ws)} – ${ddmmm(we)}<small>${rel}</small></div><div class="wk-ev">${
+      inWk.length ? inWk.map(e=>{const f=fmtDate(e.r);return `<span class="chip ${e.s}"><span class="st">${LABEL_OF[e.s]}</span>${esc(e.r.g==="lcsd"?e.r.n+" District":e.r.n)} · ${f.top.replace(/-\d{4}$/,"")} (${f.dow})</span>`}).join("") : '<span class="wk-none">No races — training week</span>'
+    }</div></div>`;
+  }
+  document.getElementById("tlWeeks").innerHTML = wk;
+}
+function esc(t){ return String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+document.addEventListener("click", e=>{ const b=e.target.closest("[data-tl]"); if(!b) return; const v=+b.dataset.tl; tlShift = v===0?0:tlShift+v; renderTimeline(); });
+const tipEl = document.getElementById("tlTip");
+document.addEventListener("mousemove", e=>{ const b=e.target.closest(".tl-bar"); if(!b){ tipEl.style.display="none"; return; } tipEl.innerHTML=b.dataset.tip; tipEl.style.display="block"; tipEl.style.left=Math.min(e.clientX+12, innerWidth-290)+"px"; tipEl.style.top=(e.clientY+14)+"px"; });
+
+
+// ---------- copy-ready schedule text ----------
+const SHORT = {"european-stadia-2027":["Jyväskylä","European Masters Stadia"],"south-american-masters-2027":["Cochabamba","South American Masters"],"european-indoor-2028":["Glasgow","European Masters Indoor"],"wse-finals-2027":["Foshan","WSE Grand Finals"],"hkaaa-preseason-2027":["Wan Chai","HKAAA Pre-season Trial"],"tcaa-citizens-l1-2027":["Wan Chai","TCAA Citizens Leg 1"],"tcaa-relay-2026":["Tsing Yi","TCAA"],"hsbc-sportsday-2026":["Kai Tak","HSBC Sports Day"],"hkaaa-masters11":["Tseung Kwan O","HK Masters Champs"],"hkaaa-familymax":["AsiaWorld-Expo","HKAAA"],"thai-masters-2027":["Phetchabun","Thailand Masters"],
+  "sam-kakamas-2027":["Kakamas","HMO Kleure Atletiek"],"sam-gn-2027":["Pretoria","GN Masters"],"sam-cg-2027":["Germiston","CG Masters"],"sam-sama-2027":["Cape Town","SAMA Champs"],"sam-africa-2027":["Pretoria","Africa Masters"],
+  "oceania-masters-2027":["Christchurch","Oceania Masters"],"wma-indoors-2027":["Gainesville","WMA Indoors"],"wma-2028":["Breda","WMA Champs"],"wma-2030":["Houston","WMA Champs"]};
+function schedLine(r){
+  const a=new Date(r.d+"T00:00:00Z"), b=new Date((ENDS[r.id]||r.d)+"T00:00:00Z");
+  let when;
+  if(r.tbd) when=r.tbd.replace("-"," ");
+  else if(+a===+b) when=`${a.getUTCDate()} ${MON[a.getUTCMonth()]}`;
+  else if(a.getUTCMonth()===b.getUTCMonth()) when=`${a.getUTCDate()}-${b.getUTCDate()} ${MON[a.getUTCMonth()]}`;
+  else when=`${a.getUTCDate()} ${MON[a.getUTCMonth()]}-${b.getUTCDate()} ${MON[b.getUTCMonth()]}`;
+  const yr = a.getUTCFullYear()!==hkToday().getUTCFullYear() ? " "+a.getUTCFullYear() : "";
+  const [place,org] = SHORT[r.id] || [r.n, SERIES[r.g]];
+  return `${when}${yr} ${place} (${org})${state[r.id]==="considering"?" – tbc":state[r.id]==="pending"?" – pending":""}`;
+}
+function renderSchedule(){
+  const t=iso(hkToday());
+  const list=RACES.filter(r=>{const s=state[r.id];return (s==="entered"||s==="pending"||s==="considering") && (ENDS[r.id]||r.d)>=t;}).sort((x,y)=>x.d.localeCompare(y.d));
+  const txt="Upcoming race schedule:\n"+(list.length?list.map(schedLine).join("\n"):"(none yet)");
+  const ta=document.getElementById("schedText"); ta.value=txt; ta.rows=Math.min(14,list.length+2);
+}
+document.getElementById("copySched").addEventListener("click", async e=>{
+  const ta=document.getElementById("schedText"), btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText(ta.value); btn.textContent="Copied ✓"; }
+  catch(err){ ta.focus(); ta.select(); try{ document.execCommand("copy"); btn.textContent="Copied ✓"; }catch(e2){ btn.textContent="Select & copy"; } }
+  setTimeout(()=>btn.textContent="Copy",1600);
+});
+
+function flash(msg){ const el=document.getElementById("save"); el.textContent=msg; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1400); }
+
+function persist(){
+  try{ localStorage.setItem("raceTrackerState", JSON.stringify(state)); }catch(e){}
+  clearTimeout(timer);
+  timer = setTimeout(async ()=>{
+    if(!artifactApi){ flash("Saved in this browser"); return; }
+    try{
+      const src = window.__SRC__.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/, `$1${JSON.stringify(state).replace(/</g,"\\u003c")}$2`);
+      await artifactApi.publish(src);
+      flash("Saved");
+    }catch(e){ flash("Saved in this browser only"); }
+  }, 900);
+}
+
+document.addEventListener("click", e=>{
+  const b = window.READONLY ? null : e.target.closest(".st button");
+  if(b){
+    const id=b.dataset.id, s=b.dataset.s;
+    if(s==="no" || state[id]===s) delete state[id]; else state[id]=s;
+    render(); persist(); return;
+  }
+  const sb = e.target.closest("#series button");
+  if(sb){
+    series=sb.dataset.g;
+    document.querySelectorAll("#series button").forEach(x=>x.classList.toggle("on",x===sb));
+    render(); return;
+  }
+});
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("hidePast").addEventListener("change",render);
+
+// Keep a pristine copy of the source for republishing
+window.__SRC__ = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+// If no embedded state, fall back to browser copy
+if(!Object.keys(state).length){
+  try{ const ls = JSON.parse(localStorage.getItem("raceTrackerState")||"{}"); if(ls && typeof ls==="object") state = ls; }catch(e){}
+}
+render();
+
+(async()=>{
+  try{
+    if(window.claude && claude.use){ artifactApi = await claude.use("artifact"); }
+  }catch(e){ artifactApi = null; }
+})();
+</script></body></html>
