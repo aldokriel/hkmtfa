@@ -46,7 +46,7 @@ s = s.replace('<link rel="icon" href="favicon.ico"', head + '<link rel="icon" hr
 
 banner = '''<div id="cookieBar" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:720px;margin:0 auto;background:#16181d;color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25)">
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-    <div style="flex:1;min-width:220px">We use cookies for anonymous usage statistics (Google Analytics) to see how the page is used. No personal data is collected.</div>
+    <div style="flex:1;min-width:220px">We use cookies for anonymous usage statistics (Google Analytics) to see how the page is used. No personal data is collected. <a href=\"privacy.html\" style=\"color:#fca5a5\">Privacy policy</a></div>
     <button id="ckNo" style="font:inherit;font-weight:600;background:transparent;color:#fff;border:1px solid #6b7280;border-radius:8px;padding:6px 12px;cursor:pointer">Decline</button>
     <button id="ckYes" style="font:inherit;font-weight:600;background:#c8102e;color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer">Accept</button>
   </div>
@@ -74,6 +74,8 @@ banner = '''<div id="cookieBar" style="display:none;position:fixed;left:12px;rig
 </script>
 '''
 s = s.replace('</body>', banner + '</body>', 1)
+# footer link to the privacy policy
+s = s.replace('<p class="foot">List updated', '<p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · List updated', 1)
 
 assert '"lcsd-yl":"entered"' not in s, "personal statuses left in page"
 assert not re.search(BLOCKED, s, re.I), "blocked name found: " + str(re.findall(r'.{30}' + BLOCKED + r'.{30}', s, re.I)[:3])
