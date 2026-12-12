@@ -374,7 +374,7 @@ function daysTo(d){ return Math.round((new Date(d+"T23:59:59+08:00") - new Date(
 
 // ---------- i18n (English / Traditional Chinese) ----------
 let LANG = "en";
-try{ const sv=localStorage.getItem("hkmtfa_lang"); LANG = sv || ((navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en"); }catch(e){}
+try{ const sv=localStorage.getItem("hkmtfa_lang"); LANG = sv==="zh" ? "zh" : "en"; }catch(e){}
 const ZH = {
   brand:"香港田徑",
   st_entered:"已報名", st_pending:"待定", st_considering:"考慮中",
