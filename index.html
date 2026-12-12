@@ -46,7 +46,7 @@ h1{font-size:22px;margin:0 0 4px}
 .chk{display:flex;gap:6px;align-items:center;color:var(--ink)}
 #q{flex:1;min-width:220px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);outline:none}
 #q:focus{border-color:#9ca3af}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow:hidden}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;overflow-x:auto}
 section h2{font-size:16px;margin:0;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
 section h2 span{font-size:12px;color:var(--muted);font-weight:500}
 table{width:100%;border-collapse:collapse}
@@ -164,17 +164,17 @@ h1.brand img{border-radius:8px;flex:none}
 .contact{font-size:13px;color:#374151;margin:0 0 8px}
 .contact a{color:#c8102e;font-weight:600;text-decoration:none}
 .contact a:hover{text-decoration:underline}
-.disclaimer{font-size:12.5px;line-height:1.5;color:#4b5563;background:#fff;border:1px solid var(--line);border-left:3px solid #c8102e;border-radius:8px;padding:8px 12px;margin:6px 0 8px;max-width:760px}
+.disclaimer{font-size:12.5px;line-height:1.5;color:#4b5563;background:#fff;border:1px solid var(--line);border-left:3px solid #c8102e;border-radius:8px;padding:8px 12px;margin:18px 0 8px;max-width:760px}
 @media (max-width:600px){.wrap{width:auto}}
 .lede,.disclaimer{max-width:none}
 h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#16181d;margin:22px 0 10px;padding-left:10px;border-left:4px solid #c8102e}
+@media (max-width:1400px){.st{flex-wrap:wrap;max-width:190px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1 class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23c8102e%22/%3E%20%20%3Crect%20x%3D%227%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226.5%22/%3E%20%20%3Crect%20x%3D%2216%22%20y%3D%2225%22%20width%3D%2232%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-opacity%3D%22.8%22/%3E%3C/svg%3E" alt="" width="34" height="34">Hong Kong Masters Track and Field</h1>
-  <p class="lede">Our aim is to <b>promote masters athletics in Hong Kong</b>. This page is a planner and a collection of <b>masters track &amp; field meets</b> in Hong Kong, mainland China and around the world, so you can see what's coming up and plan your season week by week. <b>This is not an entry system</b>: to enter a competition, use the organiser's own website (tap a race name to open it).</p>
-  <div class="disclaimer"><b>Disclaimer:</b> We don't collect any personal data. Any races you mark stay only in your own browser on your own device. If you accept cookies, anonymous usage statistics are collected with Google Analytics. Meet details are collected from organisers' websites and can change, so always check with the organiser. <b>You must enter every competition yourself</b>, directly with its organiser.</div>
+  <p class="lede">Promoting <b>masters athletics in Hong Kong</b>: a planner and collection of masters track &amp; field meets in Hong Kong, mainland China and worldwide. <b>Not an entry system</b>: tap a race name to enter on the organiser's website.</p>
   <p class="contact">Questions, or know a meet we should add? Email <a href="mailto:info@hkmtfa.com">info@hkmtfa.com</a></p>
 
   <h2 class="sec">Your race schedule</h2>
@@ -213,6 +213,7 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
   </div>
 
   <div id="tables"></div>
+  <div class="disclaimer"><b>Disclaimer:</b> We don't collect any personal data. Any races you mark stay only in your own browser on your own device. If you accept cookies, anonymous usage statistics are collected with Google Analytics. Meet details are collected from organisers' websites and can change, so always check with the organiser. <b>You must enter every competition yourself</b>, directly with its organiser.</div>
   <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · List updated 12 Dec 2026. Your picks are saved in this browser only. WSE = WSE Athletics Open (China/Malaysia, enter via wse.run or the WSE app). LCSD = Hong Kong District Age Group Athletic Meet (enrol via SmartPLAY / district office). HKAAA = Hong Kong, China Association of Athletics Affiliates (hkaaa.com/en/comp.php, track &amp; field only). SA Masters = South African masters calendar (track &amp; field only). WMA = World Masters Athletics championships (world-masters-athletics.org, track &amp; field only). Others = other open / masters meets. GD = Guangdong (easiest from Hong Kong). Distance = approx. straight-line km from Hong Kong to the venue city (0 = in Hong Kong). Deadlines in red close within 7 days. Sources: wse.run/p/match · lcsd.gov.hk District Age Group Competitions · hkaaa.com/en/comp.php · tcaa.com.hk.</p>
 </div>
 <div class="save" id="save">Saved</div>
