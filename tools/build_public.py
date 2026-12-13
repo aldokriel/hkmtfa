@@ -79,8 +79,84 @@ s = s.replace('</body>', banner + '</body>', 1)
 # footer link to the privacy policy
 s = s.replace('<p class="foot">List updated', '<p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · List updated', 1)
 
+# ---------- SEO ----------
+import json, datetime
+TODAY = datetime.date.today().isoformat()
+TITLE = "HONG KONG Track &amp; Field – Hong Kong Masters Athletics &amp; Sprint Meets Calendar | HKMTFA"
+DESC = ("HKMTFA: free calendar of masters athletics and sprint meets for Hong Kong athletes aged 35+ – "
+        "60m, 100m, 200m, 400m and more. HKAAA, LCSD, WSE China, Asia Masters, WMA, BMAF and World Masters Games. "
+        "香港長青田徑及短跑賽事日曆。")
+s = re.sub(r'<title>[^<]*</title>', '<title>' + TITLE + '</title>', s, count=1)
+s, n = re.subn(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + DESC + '">', s, count=1)
+assert n == 1, "meta description not found"
+s = s.replace('document.title = ZHMODE()? "香港田徑" : ttl.dataset.en;',
+              'document.title = ZHMODE()? "香港田徑 – 香港長青田徑及短跑賽事日曆 | HKMTFA" : ttl.dataset.en;', 1)
+s = s.replace('<meta property="og:title" content="HONG KONG Track &amp; Field">',
+              '<meta property="og:title" content="HONG KONG Track &amp; Field – Hong Kong Masters Athletics &amp; Sprint Calendar">\n'
+              '<meta property="og:site_name" content="HKMTFA – HONG KONG Track &amp; Field">\n'
+              '<meta property="og:type" content="website">\n<meta property="og:locale" content="en_HK">\n'
+              '<meta property="og:locale:alternate" content="zh_HK">\n<meta name="twitter:card" content="summary">\n'
+              '<meta name="keywords" content="Hong Kong masters athletics, Hong Kong masters sprinting, masters track and field Hong Kong, masters sprint meets, HKAAA masters, Asia Masters Athletics, World Masters Athletics, 香港長青田徑, 長青短跑, 香港田徑">', 1)
+s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + DESC + '">', s, count=1)
+
+# structured data: organisation, website and upcoming meets
+ends = dict(re.findall(r'"([\w-]+)":"(\d{4}-\d{2}-\d{2})"', re.search(r'const ENDS = \{(.*?)\};', s, re.S).group(1)))
+links = dict(re.findall(r'"([\w-]+)":"(https?://[^"]+)"', re.search(r'const LINKS = \{(.*?)\};', s, re.S).group(1)))
+def field(line, k):
+    m = re.search(r'\b' + k + r':"((?:[^"\\]|\\.)*)"', line); return m.group(1) if m else None
+events = []
+for line in re.findall(r'^ \{id:"[^\n]*', s, re.M):
+    rid, g, d, nme, v = (field(line, k) for k in ("id", "g", "d", "n", "v"))
+    if not rid or not d or field(line, "tbd") or ends.get(rid, d) < TODAY: continue
+    if g == "wse": name, loc = "WSE Athletics Open – " + nme, (v or nme) + ", China"
+    elif g == "lcsd": name, loc = nme + " District Age Group Athletic Meet (LCSD)", nme + ", Hong Kong"
+    else: name, loc = nme, v or nme
+    ev = {"@type": "SportsEvent", "name": name, "sport": "Athletics", "startDate": d, "endDate": ends.get(rid, d),
+          "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {"@type": "Place", "name": loc, "address": loc}}
+    if links.get(rid): ev["url"] = links[rid]
+    events.append(ev)
+events.sort(key=lambda e: e["startDate"])
+ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": SITE + "#org", "name": "HKMTFA – HONG KONG Track & Field", "alternateName": ["HKMTFA", "香港田徑"],
+     "url": SITE, "email": "info@hkmtfa.com", "logo": SITE + "apple-touch-icon.png",
+     "description": "Promoting masters athletics and masters sprinting in Hong Kong."},
+    {"@type": "WebSite", "@id": SITE + "#site", "name": "HONG KONG Track & Field", "alternateName": "HKMTFA", "url": SITE,
+     "inLanguage": ["en", "zh-Hant-HK"], "publisher": {"@id": SITE + "#org"}},
+    {"@type": "ItemList", "name": "Upcoming masters athletics and sprint meets", "itemListElement":
+        [{"@type": "ListItem", "position": i + 1, "item": e} for i, e in enumerate(events)]}]}
+s = s.replace('<link rel="canonical"', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>\n<link rel="canonical"', 1)
+
+# visible, crawlable "about" section (bilingual through the page's own i18n)
+about_en = {
+ "seo_h": "Masters sprinting &amp; athletics in Hong Kong",
+ "seo_p1": "HKMTFA (HONG KONG Track &amp; Field) is a free calendar of masters athletics meets for Hong Kong athletes aged 35 and over. It gathers the sprint and track &amp; field competitions that welcome masters athletes – 60m, 100m, 200m, 400m, hurdles, relays, jumps and throws – so you can plan your season in one place.",
+ "seo_p2": "Meets include HKAAA (Hong Kong, China Association of Athletics Affiliates) competitions, LCSD District Age Group Athletic Meets, WSE Athletics Open races in mainland China, the Asia Masters Athletics Championships, World Masters Athletics (WMA) and European Masters championships, British Masters (BMAF) meets, South African masters meets and the World Masters Games.",
+ "seo_p3": "Mark meets as Entered, Pending or Considering to build your own race schedule and 6-week timeline, add them to Google Calendar, and follow the links to enter with each organiser. Know a masters meet we have missed? Email <a href=\"mailto:info@hkmtfa.com\">info@hkmtfa.com</a>.",
+}
+about_zh = {
+ "seo_h": "香港長青短跑及田徑",
+ "seo_p1": "HKMTFA（香港田徑）是一個免費的長青田徑賽事日曆，為35歲或以上的香港運動員而設，集合歡迎長青運動員參加的短跑及田徑比賽——60米、100米、200米、400米、跨欄、接力、跳項及擲項——讓你在同一處規劃整個賽季。",
+ "seo_p2": "收錄賽事包括田總（中國香港田徑總會）比賽、康文署分區分齡田徑比賽、中國內地 WSE 田徑公開賽、亞洲長青田徑錦標賽、世界長青田徑（WMA）及歐洲長青錦標賽、英國長青（BMAF）賽事、南非長青賽事及世界長青運動會。",
+ "seo_p3": "將賽事標示為已報名、待定或考慮中，即可建立個人賽程及六星期時間表、加入 Google 日曆，並透過連結向各主辦單位報名。發現我們遺漏了長青賽事？請電郵 <a href=\"mailto:info@hkmtfa.com\">info@hkmtfa.com</a>。",
+}
+section = ('<section class="seo-about" style="margin-top:18px;font-size:13.5px;line-height:1.55;padding-bottom:6px">\n'
+           '  <h2 class="sec" data-i18n="seo_h">' + about_en["seo_h"] + '</h2>\n' +
+           ''.join('  <p style="margin:10px 16px" data-i18n="%s">%s</p>\n' % (k, about_en[k]) for k in ("seo_p1", "seo_p2", "seo_p3")) + '</section>\n')
+s, n = re.subn(r'(\s*<div class="disclaimer")', '\n' + section + r'\1', s, count=1)
+assert n == 1, "disclaimer anchor not found"
+s, n = re.subn(r'const ZH = \{', 'const ZH = {' + ''.join('%s:%s,' % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in about_zh.items()), s, count=1)
+assert n == 1, "ZH dictionary not found"
+
 assert '"lcsd-yl":"entered"' not in s, "personal statuses left in page"
 assert not re.search(BLOCKED, s, re.I), "blocked name found: " + str(re.findall(r'.{30}' + BLOCKED + r'.{30}', s, re.I)[:3])
 assert GA_ID.startswith("G-")
 open(out, "w", encoding="utf-8").write(s)
 print("wrote", out)
+
+import os
+d = os.path.dirname(os.path.abspath(out))
+open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
+open(os.path.join(d, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  '  <url><loc>' + SITE + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n'
+  '  <url><loc>' + SITE + 'privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>\n</urlset>\n')
