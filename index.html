@@ -76,6 +76,10 @@ tr.grp .dot{display:inline-block;margin-right:8px;vertical-align:0}
 .cal:hover{background:var(--entered-bg)}
 .cal.considering{color:var(--considering);border-color:#bfdbfe}
 .cal.considering:hover{background:var(--considering-bg)}
+.cal.pending{color:var(--pending);border-color:#fde68a}
+.cal.pending:hover{background:var(--pending-bg)}
+.cal.no{color:var(--muted);border-color:#e5e7eb}
+.cal.no:hover{background:#f3f4f6}
 .ser{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:2px 7px;letter-spacing:.03em}
 .ser.wse{background:#fee2e2;color:#b91c1c}
 .ser.lcsd{background:#e0e7ff;color:#3730a3}
@@ -534,7 +538,7 @@ function render(){
       } else entry = rEntry(r);
       const venue = rVenue(r);
       const name = rName(r);
-      return hdr + `<tr class="${s?"s-"+s:""}${past?" past":""}"><td data-l="Date" class="date">${fmtDate(r).top}<div class="dow">(${fmtDate(r).dow})</div></td><td data-l="Series"><span class="ser ${r.g}">${seriesName(r.g)}</span></td><td data-l="Race">${linkOf(r)?`<a class="name rlink" href="${linkOf(r)}" target="_blank" rel="noopener" title="${L("Open competition details","開啟比賽詳情")}">${name} <span class="ext">↗</span></a>`:`<span class="name">${name}</span>`}${r.gd?`<span class="gd">${L("GD","粵")}</span>`:""}<div class="v">${venue}</div>${(s==="entered"||s==="considering")&&!r.tbd?`<a class="cal ${s}" href="${calLink(r,s)}" target="_blank" rel="noopener">📅 ${L("Add to Google Calendar","加入 Google 日曆")}</a>`:""}</td><td data-l="Distance" class="km">${distKm(r)===0?"0 km":"~"+distKm(r).toLocaleString()+" km"}</td><td data-l="Entry">${entry}</td><td>${btns}</td></tr>`;
+      return hdr + `<tr class="${s?"s-"+s:""}${past?" past":""}"><td data-l="Date" class="date">${fmtDate(r).top}<div class="dow">(${fmtDate(r).dow})</div></td><td data-l="Series"><span class="ser ${r.g}">${seriesName(r.g)}</span></td><td data-l="Race">${linkOf(r)?`<a class="name rlink" href="${linkOf(r)}" target="_blank" rel="noopener" title="${L("Open competition details","開啟比賽詳情")}">${name} <span class="ext">↗</span></a>`:`<span class="name">${name}</span>`}${r.gd?`<span class="gd">${L("GD","粵")}</span>`:""}<div class="v">${venue}</div>${!r.tbd&&!past?`<a class="cal ${s||"no"}" href="${calLink(r,s)}" target="_blank" rel="noopener">📅 ${L("Add to Google Calendar","加入 Google 日曆")}</a>`:""}</td><td data-l="Distance" class="km">${distKm(r)===0?"0 km":"~"+distKm(r).toLocaleString()+" km"}</td><td data-l="Entry">${entry}</td><td>${btns}</td></tr>`;
     }).join("");
   const empty = `<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px">${L("No races match","沒有符合的比賽")}</td></tr>`;
   document.getElementById("tables").innerHTML = `<section><table><thead><tr><th>${L("Date","日期")}</th><th>${L("Series","系列")}</th><th>${L("Race","比賽")}</th><th title="${L("Approx. straight-line distance from Hong Kong","由香港出發的大約直線距離")}">${L("Distance","距離")}</th><th>${L("Entry","報名")}</th><th>${L("Status","狀態")}</th></tr></thead><tbody>${rows||empty}</tbody></table></section>`;
@@ -546,8 +550,8 @@ function calLink(r,s){
   const endStr = end.toISOString().slice(0,10);
   const name = r.g==="lcsd" ? `LCSD District Age Group Athletic Meet – ${r.n}` : (r.g==="wse" ? `WSE Athletics Open – ${r.n}` : r.n);
   const loc = r.v || `${r.n} District, Hong Kong`;
-  const details = `${SERIES[r.g]} · ${fmtDate(r).top} (${fmtDate(r).dow})` + (r.dl ? `\nEntry deadline: ${r.dl}` : (r.e ? `\nEntry: ${r.e}` : "")) + "\nFrom Track & Field Race Tracker";
-  const q = new URLSearchParams({action:"TEMPLATE",text:(s==="considering"?"(Considering) ":"")+name,dates:`${fmt(r.d)}/${fmt(endStr)}`,location:loc,details});
+  const details = `${SERIES[r.g]} · ${fmtDate(r).top} (${fmtDate(r).dow})` + (r.dl ? `\nEntry deadline: ${r.dl}` : (r.e ? `\nEntry: ${r.e}` : "")) + "\nFrom HONG KONG Track & Field – https://www.hkmtfa.com";
+  const q = new URLSearchParams({action:"TEMPLATE",text:(s==="considering"?"(Considering) ":(s==="pending"?"(Pending) ":""))+name,dates:`${fmt(r.d)}/${fmt(endStr)}`,location:loc,details});
   return "https://calendar.google.com/calendar/render?" + q.toString();
 }
 
