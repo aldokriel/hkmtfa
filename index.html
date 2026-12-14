@@ -102,10 +102,25 @@ tr.grp .dot{display:inline-block;margin-right:8px;vertical-align:0}
 .foot{color:var(--muted);font-size:12px;margin-top:8px}
 @media (max-width:760px){
   thead{display:none}
-  table,tbody,tr,td{display:block;width:100%}
-  tr{padding:10px 12px;border-bottom:1px solid var(--line)}
-  td{border:0;padding:3px 0}
-  td[data-l]::before{content:attr(data-l)": ";color:var(--muted);font-size:12px}
+  table,tbody{display:block;width:100%}
+  tbody tr{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"date date ser" "race race race" "km entry entry" "st st st";column-gap:8px;row-gap:3px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  tbody tr.grp, tbody tr:has(> td[colspan]){display:block;padding:0}
+  td{border:0;padding:0;display:block;min-width:0}
+  tr.grp td{padding:8px 14px}
+  td[data-l]::before{content:none}
+  tbody td:nth-child(1){grid-area:date;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  td.date .dow{margin:0;font-weight:500}
+  tbody td:nth-child(2){grid-area:ser;justify-self:end;align-self:center}
+  tbody td:nth-child(3){grid-area:race;margin-top:2px}
+  tbody td:nth-child(3) .name{font-size:15.5px;line-height:1.3}
+  tbody td:nth-child(4){grid-area:km;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  tbody td:nth-child(4)::after{content:"·";margin-left:8px;color:#c4c8cf}
+  tbody td:nth-child(5){grid-area:entry;font-size:12.5px}
+  tbody td:nth-child(6){grid-area:st;margin-top:8px}
+  .st{display:grid!important;grid-template-columns:repeat(4,1fr);gap:5px;max-width:none!important}
+  .ro .st{grid-template-columns:auto}
+  .st button{padding:8px 2px;font-size:12px;text-align:center}
+  .cal{margin-top:6px;font-size:12px;padding:3px 8px}
 }
 
 /* timeline */
