@@ -86,6 +86,7 @@ tr.grp .dot{display:inline-block;margin-right:8px;vertical-align:0}
 .ser.hkaaa{background:#ccfbf1;color:#0f766e}
 .ser.sam{background:#fef9c3;color:#854d0e}
 .ser.wma{background:#ede9fe;color:#5b21b6}
+.ser.tw{background:#ffedd5;color:#c2410c}
 .ser.other{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
 .gd{display:inline-block;font-size:10px;font-weight:700;color:var(--gd);border:1px solid #fecaca;background:#fef2f2;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 .dl.soon{color:#b91c1c;font-weight:600}
@@ -239,6 +240,7 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
       <button data-g="hkaaa">HKAAA</button>
       <button data-g="lcsd">LCSD</button>
       <button data-g="wma">WMA</button>
+      <button data-g="tw">Taiwan</button>
       <button data-g="wse">WSE</button>
       <button data-g="other">Others</button>
     </div>
@@ -255,7 +257,7 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
 </section>
 
   <div class="disclaimer" data-i18n="disc_ga"><b>Disclaimer:</b> We don't collect any personal data. Any races you mark stay only in your own browser on your own device. If you accept cookies, anonymous usage statistics are collected with Google Analytics. Meet details are collected from organisers' websites and can change, so always check with the organiser. <b>You must enter every competition yourself</b>, directly with its organiser.</div>
-  <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · List updated 13 Dec 2026. Your picks are saved in this browser only. WSE = WSE Athletics Open (China/Malaysia, enter via wse.run or the WSE app). LCSD = Hong Kong District Age Group Athletic Meet (enrol via SmartPLAY / district office). HKAAA = Hong Kong, China Association of Athletics Affiliates (hkaaa.com/en/comp.php, track &amp; field only). WMA = World Masters Athletics championships (world-masters-athletics.org). Others = other open / masters meets. GD = Guangdong (easiest from Hong Kong). Distance = approx. straight-line km from Hong Kong to the venue city (0 = in Hong Kong). Deadlines in red close within 7 days. Sources: wse.run/p/match · lcsd.gov.hk District Age Group Competitions · hkaaa.com/en/comp.php · tcaa.com.hk.</p>
+  <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · List updated 13 Dec 2026. Your picks are saved in this browser only. WSE = WSE Athletics Open (China/Malaysia, enter via wse.run or the WSE app). LCSD = Hong Kong District Age Group Athletic Meet (enrol via SmartPLAY / district office). HKAAA = Hong Kong, China Association of Athletics Affiliates (hkaaa.com/en/comp.php, track &amp; field only). WMA = World Masters Athletics championships (world-masters-athletics.org). Taiwan = Chinese Taipei Masters Athletics Association meets (中華民國常青田徑協會). Others = other open / masters meets. GD = Guangdong (easiest from Hong Kong). Distance = approx. straight-line km from Hong Kong to the venue city (0 = in Hong Kong). Deadlines in red close within 7 days. Sources: wse.run/p/match · lcsd.gov.hk District Age Group Competitions · hkaaa.com/en/comp.php · tcaa.com.hk.</p>
 </div>
 <div class="save" id="save">Saved</div>
 
@@ -346,8 +348,8 @@ const RACES = [
  {id:"oceania-masters-2027",g:"wma",d:"2027-01-27",n:"Oceania Masters Athletics Regional Champs",v:"Ngā Puna Wai Sports Hub, Christchurch, NZ",e:"See WMA page"},
  {id:"wma-indoors-2027",g:"wma",d:"2027-03-18",n:"WMA Indoor Championships",v:"Alachua County Sports & Events Center, Gainesville, Florida, USA",dl:"2027-01-26",e:"Late entry deadline 26 Jan 2027 · €99 registration fee"},
  {id:"european-stadia-2027",g:"wma",d:"2027-08-11",n:"European Masters Stadia Championships",v:"Harju Stadium, Jyväskylä, Finland",dl:"2027-06-27",e:"Entries open on OpenTrack – closes 27 Jun 2027"},
- {id:"tw-changhua-2027",g:"other",d:"2027-04-24",n:"24th Changhua Masters Athletics Championships (Taiwan)",v:"Changhua County Stadium (TBC), Changhua, Taiwan",dl:"2027-03-19",e:"Registration 1–19 Mar 2027 · dates TBC (post says 25–26 Apr)"},
- {id:"tw-taipei-autumn-2027",g:"other",d:"2027-10-09",n:"Autumn Taipei Masters Athletics Championships (Taiwan)",v:"Taipei (venue TBC), Taiwan",dl:"2027-08-20",e:"Registration 2–20 Aug 2027 · check-in 8 Oct"},
+ {id:"tw-changhua-2027",g:"tw",d:"2027-04-24",n:"24th Changhua Masters Athletics Championships (Taiwan)",v:"Changhua County Stadium (TBC), Changhua, Taiwan",dl:"2027-03-19",e:"Registration 1–19 Mar 2027 · dates TBC (post says 25–26 Apr)"},
+ {id:"tw-taipei-autumn-2027",g:"tw",d:"2027-10-09",n:"Autumn Taipei Masters Athletics Championships (Taiwan)",v:"Taipei (venue TBC), Taiwan",dl:"2027-08-20",e:"Registration 2–20 Aug 2027 · check-in 8 Oct"},
  {id:"canada-masters-2027",g:"other",d:"2027-07-09",n:"Canadian Masters Track & Field Championships",v:"Stade d'athlétisme Claude-Ferragne, Laval, Quebec, Canada",e:"See organiser"},
  {id:"nccma-2027",g:"wma",d:"2027-08-19",n:"North, Central American & Caribbean Masters Athletics (NCCMA) Championships",v:"Calgary, Alberta, Canada",e:"See organiser"},
  {id:"wmg-2027",g:"other",d:"2027-05-15",n:"World Masters Games 2027 Kansai – Athletics (Track & Field), age 30+",v:"TAKEBISHI Stadium Kyoto (Nishikyogoku Athletic Park), Kyoto, Japan",dl:"2027-02-28",e:"Entries open – close 28 Feb 2027 (T&F days 15–21 May, confirm on schedule)"},
@@ -402,9 +404,9 @@ function fmtDate(r){
   return {top, dow};
 }
 const LINKS = {"tw-changhua-2027":"https://www.facebook.com/share/1dB714wmik/?mibextid=wwXIfr","tw-taipei-autumn-2027":"https://www.facebook.com/share/1dB714wmik/?mibextid=wwXIfr","canada-masters-2027":"https://athletics.ca/blog/2026/08/04/2026-canadian-masters-track-field-championships-showcase-lifelong-excellence-in-laval/","nccma-2027":"https://nccmasterathletics.com/home-en/","wmg-2027":"https://wmg2027.jp/wmg2027/","bmaf-ipen-2027":"https://bmaf.opentrack.run/en-gb/x/2027/GBR/bmaf-ipen/","bmaf-itfc-2027":"https://bmaf.opentrack.run/en-gb/x/2027/GBR/bmaf-itfc/","bmaf-wt-2027":"https://bmaf.opentrack.run/en-gb/x/2027/GBR/bmaf-wt/","amac-2027":"https://mmaa.org.my/pdf/2027/24th-amac-1st-circular.pdf","nsw-masters-2027":"https://www.nswathletics.org.au/events/377795","ama-nationals-2027":"https://australianmastersathletics.org.au/?p=3031","ema-nonstadia-2028":"https://world-masters-athletics.org/championships/2028-european-masters-athletics-non-stadia-championships-galway-ireland/","oceania-masters-2027":"https://world-masters-athletics.org/championships/2027-oceania-masters-athletics-regional-championships/","wma-indoors-2027":"https://world-masters-athletics.org/championships/2027-world-masters-athletics-indoor-championship/","european-stadia-2027":"https://bmaf.opentrack.run/en-gb/x/2027/FIN/emacs/","south-american-masters-2027":"https://world-masters-athletics.org/championships/2027-south-american-masters-championship/","european-indoor-2028":"https://world-masters-athletics.org/championships/2028-european-masters-athletics-indoor-championships/","wma-2028":"https://world-masters-athletics.org/championships/2028-world-masters-athletics-stadia-championships/","wma-2030":"https://world-masters-athletics.org/championships/2030-world-masters-athletics-stadia-championships/","wse-finals-2027":"https://www.wse.run/p/matchDetail?id=413","wse-gz2":"https://www.wse.run/p/matchDetail?id=487","wse-ganz":"https://www.wse.run/p/matchDetail?id=494","wse-xm":"https://www.wse.run/p/matchDetail?id=512","wse-nj":"https://www.wse.run/p/matchDetail?id=480","wse-cq":"https://www.wse.run/p/matchDetail?id=490","wse-fs":"https://www.wse.run/p/matchDetail?id=516","wse-qionghai":"https://www.wse.run/p/matchDetail?id=523","wse-yuxi":"https://www.wse.run/p/matchDetail?id=529","wse-wz":"https://www.wse.run/p/matchDetail?id=515","wse-cd2":"https://www.wse.run/p/matchDetail?id=532","wse-huizhou":"https://www.wse.run/p/matchDetail?id=537","wse-gz3":"https://www.wse.run/p/matchDetail?id=524","wse-yulin":"https://www.wse.run/p/matchDetail?id=533","wse-km2":"https://www.wse.run/p/matchDetail?id=525","wse-zz":"https://www.wse.run/p/matchDetail?id=517","wse-cq2":"https://www.wse.run/p/matchDetail?id=526","wse-qd":"https://www.wse.run/p/matchDetail?id=522","wse-bengbu":"https://www.wse.run/p/matchDetail?id=531","wse-sz":"https://www.wse.run/p/matchDetail?id=527","wse-ty":"https://www.wse.run/p/matchDetail?id=520","wse-xa2":"https://www.wse.run/p/matchDetail?id=528","wse-jn":"https://www.wse.run/p/matchDetail?id=475","wse-lz":"https://www.wse.run/p/matchDetail?id=536","wse-gz4":"https://www.wse.run/p/matchDetail?id=521","wse-urumqi":"https://www.wse.run/p/matchDetail?id=530","wse-suqian":"https://www.wse.run/p/matchDetail?id=544","wse-liaocheng":"https://www.wse.run/p/matchDetail?id=549","wse-dalian":"https://www.wse.run/p/matchDetail?id=534","wse-shenyang":"https://www.wse.run/p/matchDetail?id=535","wse-bj":"https://www.wse.run/p/matchDetail?id=548","wse-handan":"https://www.wse.run/p/matchDetail?id=545","wse-hz2":"https://www.wse.run/p/matchDetail?id=547","hkaaa-masters11":"https://hkaaa.com/en/comp_details.php?id=295","hkaaa-familymax":"https://hkaaa.com/en/comp_details.php?id=296","hkaaa-preseason-2027":"https://hkaaa.com/en/comp_details.php?id=301","tcaa-citizens-l1-2027":"http://www.tcaa.com.hk/51tcaaoac/","tcaa-relay-2026":"http://www.tcaa.com.hk/tf-latestnews/"};
-const SERIES_LINK = {wma:"https://world-masters-athletics.org/championships/",wse:"https://www.wse.run/p/match",lcsd:"https://www.lcsd.gov.hk/clpss/en/webApp/Dagc.do?searchFormPath=%2FwebApp%2FDagc&act=009&dist=ALL&pageNo=1",hkaaa:"https://hkaaa.com/en/comp.php"};
+const SERIES_LINK = {tw:"https://www.facebook.com/share/1dB714wmik/?mibextid=wwXIfr",wma:"https://world-masters-athletics.org/championships/",wse:"https://www.wse.run/p/match",lcsd:"https://www.lcsd.gov.hk/clpss/en/webApp/Dagc.do?searchFormPath=%2FwebApp%2FDagc&act=009&dist=ALL&pageNo=1",hkaaa:"https://hkaaa.com/en/comp.php"};
 function linkOf(r){ return LINKS[r.id] || SERIES_LINK[r.g] || ""; }
-const SERIES = {wse:"WSE",lcsd:"LCSD",hkaaa:"HKAAA",sam:"SA Masters",wma:"WMA",other:"Others"};
+const SERIES = {tw:"Taiwan",wse:"WSE",lcsd:"LCSD",hkaaa:"HKAAA",sam:"SA Masters",wma:"WMA",other:"Others"};
 const ST = [["entered","Entered"],["pending","Pending"],["considering","Considering"],["no","Not entered"]];
 const LABEL_OF = {entered:"Entered",pending:"Pending",considering:"Considering"};
 const RANK = {entered:0,pending:1,considering:2,no:3};
@@ -436,7 +438,7 @@ const ZH = {"seo_h":"香港長青短跑及田徑","seo_p1":"HKMTFA（香港田�
   ck_no:"拒絕", ck_yes:"接受"
 };
 const ST_ZH = {entered:"已報名",pending:"待定",considering:"考慮中",no:"未報名"};
-const SERIES_ZH = {wse:"WSE",lcsd:"康文署",hkaaa:"田總",sam:"南非長青",wma:"WMA",other:"其他"};
+const SERIES_ZH = {tw:"台灣",wse:"WSE",lcsd:"康文署",hkaaa:"田總",sam:"南非長青",wma:"WMA",other:"其他"};
 const DOW_ZH = ["日","一","二","三","四","五","六"];
 const RZ = { // id: [name, venue]
  "tw-changhua-2027":["第24屆彰化常青田徑錦標賽（台灣）","台灣彰化縣立體育場（待定）"],"tw-taipei-autumn-2027":["2027秋季台北常青田徑錦標賽（台灣）","台灣台北（場地待定）"],
@@ -513,7 +515,7 @@ function applyStatic(){
       const upd = m? `名單更新於 ${m[3]}年${mi+1}月${m[1]}日。` : "";
       const pv = /privacy\.html/.test(en) ? '<a href="privacy.html" style="color:inherit">私隱政策</a> · ' : "";
       const pk = /saved in this browser only/.test(en) ? "你的選擇只會儲存在此瀏覽器。" : "";
-      ft.innerHTML = pv+upd+pk+" WSE = WSE 田徑公開賽（中國／馬來西亞，經 wse.run 或 WSE 應用程式報名）。康文署 = 香港分區分齡田徑比賽（經 SmartPLAY／地區康樂事務辦事處報名）。田總 = 中國香港田徑總會（hkaaa.com，只列田徑賽事）。WMA = 世界長青田徑總會錦標賽（world-masters-athletics.org）。其他 = 其他公開／長青賽事。粵 = 廣東（由香港出發最方便）。距離 = 由香港到比賽城市的大約直線距離（0 = 在香港）。紅色截止日期表示 7 天內截止。資料來源：wse.run · lcsd.gov.hk · hkaaa.com · tcaa.com.hk · world-masters-athletics.org。"; }
+      ft.innerHTML = pv+upd+pk+" WSE = WSE 田徑公開賽（中國／馬來西亞，經 wse.run 或 WSE 應用程式報名）。康文署 = 香港分區分齡田徑比賽（經 SmartPLAY／地區康樂事務辦事處報名）。田總 = 中國香港田徑總會（hkaaa.com，只列田徑賽事）。WMA = 世界長青田徑總會錦標賽（world-masters-athletics.org）。台灣 = 中華民國常青田徑協會賽事。其他 = 其他公開／長青賽事。粵 = 廣東（由香港出發最方便）。距離 = 由香港到比賽城市的大約直線距離（0 = 在香港）。紅色截止日期表示 7 天內截止。資料來源：wse.run · lcsd.gov.hk · hkaaa.com · tcaa.com.hk · world-masters-athletics.org。"; }
   }
   const ttl = document.querySelector("title"); if(ttl){ if(ttl.dataset.en===undefined) ttl.dataset.en=document.title; document.title = ZHMODE()? "香港田徑 – 香港長青田徑及短跑賽事日曆 | HKMTFA" : ttl.dataset.en; }
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===LANG));
