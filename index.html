@@ -204,6 +204,10 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
 .tools{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
 .share{display:inline-flex;align-items:center;gap:5px;background:#25D366;color:#fff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 11px;border-radius:999px}
 .share:hover{background:#1ebe5b}
+.news{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.news b{color:var(--ink);font-weight:700;letter-spacing:.02em}
+.news ul{margin:2px 0 0;padding-left:16px}
+.news li span{color:#9ca3af;margin-right:6px;font-variant-numeric:tabular-nums}
 .tl-today span{white-space:nowrap}
 </style>
 </head>
@@ -213,6 +217,7 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
   <p class="lede" data-i18n="lede">Planner and collection of masters track &amp; field meets all over the world.</p>
   <p class="contact" data-i18n="contact">Add a meeting, email us <a href="mailto:info@hkmtfa.com">info@hkmtfa.com</a></p>
 
+  <div class="news" id="news"></div>
   <h2 class="sec" data-i18n="sec_sched">Your race schedule</h2>
   <div class="tl" id="timeline">
     <div class="tl-head">
@@ -492,12 +497,25 @@ function rNameShort(r){ if(ZHMODE()&&RZ[r.id]) return RZ[r.id][0]; return r.n; }
 function rVenue(r){ if(ZHMODE()) return (RZ[r.id]&&RZ[r.id][1]) || (r.v ? r.v : "香港 · 地區比賽"); return r.v || "Hong Kong · district meet"; }
 function rEntry(r){ if(!ZHMODE()) return r.g==="lcsd" ? `Enrolment: ${r.e}` : r.e; const z=EZ[r.e]||r.e; return r.g==="lcsd" ? `報名：${z}` : z; }
 function zhDate(d){ return `${d.getUTCMonth()+1}月${d.getUTCDate()}日`; }
+// New additions box (above "Your race schedule"): newest first, only the first 3 are shown.
+// Add one line per update: {d:"YYYY-MM-DD", en:"...", zh:"..."}
+const NEWS = [
+  {d:"2026-12-17", en:"AMA Championships 2027, Perth – new venue (Ern Clark Athletics Centre) and entries open", zh:"2027 澳洲長青田徑全國錦標賽（珀斯）– 場地更新（Ern Clark 田徑中心），現正接受報名"},
+  {d:"2026-12-15", en:"Taiwan masters meets – Changhua (Apr 2027) and Autumn Taipei (Oct 2027)", zh:"台灣長青田徑賽事 – 彰化（2027年4月）及秋季台北（2027年10月）"},
+  {d:"2026-12-13", en:"Canadian Masters Championships (Laval) and NCCMA Championships (Calgary), Jul–Aug 2027", zh:"加拿大長青錦標賽（拉瓦爾）及北中美及加勒比長青錦標賽（卡加利），2027年7–8月"},
+];
+function renderNews(){
+  const el=document.getElementById("news"); if(!el) return;
+  const zh=ZHMODE(), M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const fd=d=>{const [y,m,dd]=d.split("-").map(Number); return zh?`${m}月${dd}日`:`${dd} ${M[m-1]}`;};
+  el.innerHTML=`<b>${zh?"最新加入":"New additions"}</b><ul>`+NEWS.slice(0,3).map(n=>`<li><span>${fd(n.d)}</span>${esc(zh?n.zh:n.en)}</li>`).join("")+`</ul>`;
+}
 const SHARE_TXT = {en:"I found a site that lists Masters Track and Field events in Hong Kong and overseas. See https://www.hkmtfa.com",
   zh:"我發現了一個網站，列出香港及海外的長青田徑賽事。請看 https://www.hkmtfa.com"};
 function setShare(){ const a=document.getElementById("shareBtn"); if(a) a.href="https://wa.me/?text="+encodeURIComponent(ZHMODE()?SHARE_TXT.zh:SHARE_TXT.en); }
 document.addEventListener("click", e=>{ if(e.target.closest("#shareBtn")){ try{ if(window.gtag) gtag("event","share",{method:"whatsapp",lang:LANG}); }catch(_){} } });
 function applyStatic(){
-  setShare();
+  setShare(); renderNews();
   document.documentElement.lang = ZHMODE()?"zh-Hant-HK":"en";
   document.querySelectorAll("[data-i18n]").forEach(el=>{
     if(el.dataset.en===undefined) el.dataset.en = el.innerHTML;
