@@ -218,6 +218,7 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
   <p class="contact" data-i18n="contact">Add a meeting, email us <a href="mailto:info@hkmtfa.com">info@hkmtfa.com</a></p>
 
   <div class="news" id="news"></div>
+  <div id="schedSec" hidden>
   <h2 class="sec" data-i18n="sec_sched">Your race schedule</h2>
   <div class="tl" id="timeline">
     <div class="tl-head">
@@ -233,6 +234,7 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
       <textarea id="schedText" readonly="" rows="6"></textarea>
       <div class="sched-note" data-i18n="schednote">All upcoming Entered races, plus Pending races marked "pending" and Considering races marked "tbc". Updates when you change a status.</div>
     </div>
+  </div>
   </div>
   <div class="tl-tip" id="tlTip"></div>
   <h2 class="sec" data-i18n="sec_up">Upcoming races</h2>
@@ -679,6 +681,8 @@ function renderSchedule(){
   const list=RACES.filter(r=>{const s=state[r.id];return (s==="entered"||s==="pending"||s==="considering") && (ENDS[r.id]||r.d)>=t;}).sort((x,y)=>x.d.localeCompare(y.d));
   const txt=L("Upcoming race schedule:","即將參加的比賽：")+"\n"+(list.length?list.map(schedLine).join("\n"):L("(none yet)","（暫無）"));
   const ta=document.getElementById("schedText"); ta.value=txt; ta.rows=Math.min(14,list.length+2);
+  // show "Your race schedule" only when an upcoming race is Entered, Pending or Considering
+  document.getElementById("schedSec").hidden = list.length===0;
 }
 document.getElementById("copySched").addEventListener("click", async e=>{
   const ta=document.getElementById("schedText"), btn=e.currentTarget;
