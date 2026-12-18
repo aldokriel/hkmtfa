@@ -50,6 +50,8 @@ h1{font-size:22px;margin:0 0 4px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:none;padding:7px 12px;font:inherit;cursor:pointer;color:var(--muted)}
 .seg button.on{background:var(--ink);color:#fff}
+.seg button{white-space:nowrap;flex:none}
+@media (max-width:600px){.seg{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none} .seg::-webkit-scrollbar{display:none} .seg button{padding:7px 7px;font-size:13.5px}}
 .chk{display:flex;gap:6px;align-items:center;color:var(--ink)}
 #q{flex:1;min-width:220px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);outline:none}
 #q:focus{border-color:#9ca3af}
@@ -240,7 +242,6 @@ h2.sec{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:upperc
   </div>
   <div class="tl-tip" id="tlTip"></div>
   <h2 class="sec" data-i18n="sec_up">Upcoming races</h2>
-  <div class="summary" id="summary"></div>
 
   <div class="controls">
     <label data-i18n="series">Series</label>
@@ -551,11 +552,6 @@ function render(){
   const q = document.getElementById("q").value.trim().toLowerCase();
   const hidePast = document.getElementById("hidePast").checked;
   const t = today();
-  // summary
-  const counts = {entered:0,pending:0,considering:0,no:0};
-  RACES.forEach(r=>{ counts[state[r.id]||"no"]++; });
-  document.getElementById("summary").innerHTML = ST.map(([k,l])=>
-    `<div class="pill"><span class="dot" style="background:${COLORS[k]}"></span>${stLabel(k,l)}: ${counts[k]}</div>`).join("");
 
   let prev = null;
   const LABEL = Object.fromEntries(ST);
