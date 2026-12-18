@@ -188,6 +188,8 @@ a.rlink .ext{font-size:11px;color:#6b7280}
 .lede{font-size:14px;line-height:1.5;color:#374151;margin:4px 0 6px;max-width:760px}
 h1.brand{display:flex;align-items:center;gap:10px}
 h1.brand img{border-radius:8px;flex:none}
+h1.brand{white-space:nowrap;min-width:0}
+@media (max-width:600px){h1.brand{font-size:clamp(14px,4.3vw,22px);gap:8px} h1.brand img{width:28px;height:28px}}
 .contact{font-size:13px;color:#374151;margin:0 0 8px}
 .contact a{color:#c8102e;font-weight:600;text-decoration:none}
 .contact a:hover{text-decoration:underline}
