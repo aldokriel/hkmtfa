@@ -35,7 +35,7 @@ head = f'''<meta property="og:title" content="HONG KONG Track &amp; Field">
 <meta property="og:image" content="{SITE}og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="HONG KONG Track &amp; Field – masters athletics &amp; sprint meets calendar">
+<meta property="og:image:alt" content="HONG KONG MASTERS Track &amp; Field – athletics &amp; sprint meets calendar">
 <meta property="og:url" content="{SITE}">
 <link rel="canonical" href="{SITE}">
 <script>
