@@ -32,7 +32,10 @@ s = s.replace("<b>Disclaimer:</b> This site does not store your data. Any races 
 
 head = f'''<meta property="og:title" content="HONG KONG Track &amp; Field">
 <meta property="og:description" content="Promoting masters athletics in Hong Kong. A planner and collection of masters track and field meets in Hong Kong, mainland China and around the world. Not an entry system.">
-<meta property="og:image" content="{SITE}apple-touch-icon.png">
+<meta property="og:image" content="{SITE}og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HONG KONG Track &amp; Field – masters athletics &amp; sprint meets calendar">
 <meta property="og:url" content="{SITE}">
 <link rel="canonical" href="{SITE}">
 <script>
@@ -95,18 +98,27 @@ s = s.replace('<meta property="og:title" content="HONG KONG Track &amp; Field">'
               '<meta property="og:title" content="HONG KONG Track &amp; Field – Hong Kong Masters Athletics &amp; Sprint Calendar">\n'
               '<meta property="og:site_name" content="HKMTFA – HONG KONG Track &amp; Field">\n'
               '<meta property="og:type" content="website">\n<meta property="og:locale" content="en_HK">\n'
-              '<meta property="og:locale:alternate" content="zh_HK">\n<meta name="twitter:card" content="summary">\n'
+              '<meta property="og:locale:alternate" content="zh_HK">\n<meta name="twitter:card" content="summary_large_image">\n'
               '<meta name="keywords" content="Hong Kong masters athletics, Hong Kong masters sprinting, masters track and field Hong Kong, masters sprint meets, HKAAA masters, Asia Masters Athletics, World Masters Athletics, 香港長青田徑, 長青短跑, 香港田徑">', 1)
 s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + DESC + '">', s, count=1)
 
 # structured data: organisation, website and upcoming meets
 ends = dict(re.findall(r'"([\w-]+)":"(\d{4}-\d{2}-\d{2})"', re.search(r'const ENDS = \{(.*?)\};', s, re.S).group(1)))
 links = dict(re.findall(r'"([\w-]+)":"(https?://[^"]+)"', re.search(r'const LINKS = \{(.*?)\};', s, re.S).group(1)))
+ORGS = {"wse": {"name": "WSE Athletics Open", "url": "https://www.wse.run"},
+        "lcsd": {"name": "Leisure and Cultural Services Department (LCSD)", "url": "https://www.lcsd.gov.hk"},
+        "hkaaa": {"name": "Hong Kong, China Association of Athletics Affiliates (HKAAA)", "url": "https://hkaaa.com"},
+        "wma": {"name": "World Masters Athletics", "url": "https://world-masters-athletics.org"},
+        "tw": {"name": "Chinese Taipei Masters Athletics Association", "url": "https://www.facebook.com/share/1dB714wmik/"}}
+shorts = dict(re.findall(r'"([\w-]+)":\["[^"]*","([^"]*)"\]', re.search(r'const SHORT = \{(.*?)\};', s, re.S).group(1)))
+def field_short(rid): return shorts.get(rid)
+dls = {}
 def field(line, k):
     m = re.search(r'\b' + k + r':"((?:[^"\\]|\\.)*)"', line); return m.group(1) if m else None
 events = []
 for line in re.findall(r'^ \{id:"[^\n]*', s, re.M):
     rid, g, d, nme, v = (field(line, k) for k in ("id", "g", "d", "n", "v"))
+    if field(line, "dl"): dls[rid] = field(line, "dl")
     if not rid or not d or field(line, "tbd") or ends.get(rid, d) < TODAY: continue
     if g == "wse": name, loc = "WSE Athletics Open – " + nme, (v or nme) + ", China"
     elif g == "lcsd": name, loc = nme + " District Age Group Athletic Meet (LCSD)", nme + ", Hong Kong"
@@ -115,6 +127,15 @@ for line in re.findall(r'^ \{id:"[^\n]*', s, re.M):
           "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
           "location": {"@type": "Place", "name": loc, "address": loc}}
     if links.get(rid): ev["url"] = links[rid]
+    # optional fields Google asks for (organizer, image, description, offers, performer)
+    org = ORGS.get(g) or {"name": (field_short(rid) or nme), "url": links.get(rid) or SITE}
+    ev["organizer"] = {"@type": "Organization", **org}
+    ev["image"] = [SITE + "event-1x1.png", SITE + "event-4x3.png", SITE + "event-16x9.png"]
+    ev["description"] = (f"{name}: track & field meet in {loc}, {d}" + (f" to {ends[rid]}" if rid in ends else "") +
+                         ". Open to masters athletes. Listed on HKMTFA, the Hong Kong masters athletics and sprint meets calendar.")
+    ev["offers"] = {"@type": "Offer", "url": links.get(rid) or org.get("url") or SITE, "availability": "https://schema.org/InStock",
+                    "category": "Entry", "validThrough": (dls.get(rid) or d)}
+    ev["performer"] = {"@type": "PerformingGroup", "name": "Masters athletes (age 35+)"}
     events.append(ev)
 events.sort(key=lambda e: e["startDate"])
 ld = {"@context": "https://schema.org", "@graph": [
