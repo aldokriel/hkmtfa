@@ -85,7 +85,7 @@ s = s.replace('<p class="foot">List updated', '<p class="foot"><a href="privacy.
 # ---------- SEO ----------
 import json, datetime
 TODAY = datetime.date.today().isoformat()
-TITLE = "HONG KONG Track &amp; Field – Hong Kong Masters Athletics &amp; Sprint Meets Calendar | HKMTFA"
+TITLE = "HONG KONG MASTERS Track &amp; Field – Masters Athletics &amp; Sprint Meets Calendar | HKMTFA"
 DESC = ("HKMTFA: free calendar of masters athletics and sprint meets for Hong Kong athletes aged 35+ – "
         "60m, 100m, 200m, 400m and more. HKAAA, LCSD, WSE China, Asia Masters, WMA, BMAF and World Masters Games. "
         "香港長青田徑及短跑賽事日曆。")
@@ -95,8 +95,8 @@ assert n == 1, "meta description not found"
 s = s.replace('document.title = ZHMODE()? "香港田徑" : ttl.dataset.en;',
               'document.title = ZHMODE()? "香港田徑 – 香港長青田徑及短跑賽事日曆 | HKMTFA" : ttl.dataset.en;', 1)
 s = s.replace('<meta property="og:title" content="HONG KONG Track &amp; Field">',
-              '<meta property="og:title" content="HONG KONG Track &amp; Field – Hong Kong Masters Athletics &amp; Sprint Calendar">\n'
-              '<meta property="og:site_name" content="HKMTFA – HONG KONG Track &amp; Field">\n'
+              '<meta property="og:title" content="HONG KONG MASTERS Track &amp; Field – Masters Athletics &amp; Sprint Calendar">\n'
+              '<meta property="og:site_name" content="HKMTFA – HONG KONG MASTERS Track &amp; Field">\n'
               '<meta property="og:type" content="website">\n<meta property="og:locale" content="en_HK">\n'
               '<meta property="og:locale:alternate" content="zh_HK">\n<meta name="twitter:card" content="summary_large_image">\n'
               '<meta name="keywords" content="Hong Kong masters athletics, Hong Kong masters sprinting, masters track and field Hong Kong, masters sprint meets, HKAAA masters, Asia Masters Athletics, World Masters Athletics, 香港長青田徑, 長青短跑, 香港田徑">', 1)
@@ -139,10 +139,10 @@ for line in re.findall(r'^ \{id:"[^\n]*', s, re.M):
     events.append(ev)
 events.sort(key=lambda e: e["startDate"])
 ld = {"@context": "https://schema.org", "@graph": [
-    {"@type": "Organization", "@id": SITE + "#org", "name": "HKMTFA – HONG KONG Track & Field", "alternateName": ["HKMTFA", "香港田徑"],
+    {"@type": "Organization", "@id": SITE + "#org", "name": "HKMTFA – HONG KONG MASTERS Track & Field", "alternateName": ["HKMTFA", "HONG KONG Track & Field", "Hong Kong Masters Track and Field", "香港田徑"],
      "url": SITE, "email": "info@hkmtfa.com", "logo": SITE + "apple-touch-icon.png",
      "description": "Promoting masters athletics and masters sprinting in Hong Kong."},
-    {"@type": "WebSite", "@id": SITE + "#site", "name": "HONG KONG Track & Field", "alternateName": "HKMTFA", "url": SITE,
+    {"@type": "WebSite", "@id": SITE + "#site", "name": "HONG KONG MASTERS Track & Field", "alternateName": ["HKMTFA", "Hong Kong Masters Track and Field"], "url": SITE,
      "inLanguage": ["en", "zh-Hant-HK"], "publisher": {"@id": SITE + "#org"}},
     {"@type": "ItemList", "name": "Upcoming masters athletics and sprint meets", "itemListElement":
         [{"@type": "ListItem", "position": i + 1, "item": e} for i, e in enumerate(events)]}]}
@@ -151,7 +151,7 @@ s = s.replace('<link rel="canonical"', '<script type="application/ld+json">' + j
 # visible, crawlable "about" section (bilingual through the page's own i18n)
 about_en = {
  "seo_h": "Masters sprinting &amp; athletics in Hong Kong",
- "seo_p1": "HKMTFA (HONG KONG Track &amp; Field) is a free calendar of masters athletics meets for Hong Kong athletes aged 35 and over. It gathers the sprint and track &amp; field competitions that welcome masters athletes – 60m, 100m, 200m, 400m, hurdles, relays, jumps and throws – so you can plan your season in one place.",
+ "seo_p1": "HKMTFA (HONG KONG MASTERS Track &amp; Field) is a free calendar of masters athletics meets for Hong Kong athletes aged 35 and over. It gathers the sprint and track &amp; field competitions that welcome masters athletes – 60m, 100m, 200m, 400m, hurdles, relays, jumps and throws – so you can plan your season in one place.",
  "seo_p2": "Meets include HKAAA (Hong Kong, China Association of Athletics Affiliates) competitions, LCSD District Age Group Athletic Meets, WSE Athletics Open races in mainland China, the Asia Masters Athletics Championships, World Masters Athletics (WMA) and European Masters championships, British Masters (BMAF) meets, South African masters meets and the World Masters Games.",
  "seo_p3": "Mark meets as Entered, Pending or Considering to build your own race schedule and 6-week timeline, add them to Google Calendar, and follow the links to enter with each organiser. Know a masters meet we have missed? Email <a href=\"mailto:info@hkmtfa.com\">info@hkmtfa.com</a>.",
 }
@@ -175,9 +175,41 @@ assert GA_ID.startswith("G-")
 open(out, "w", encoding="utf-8").write(s)
 print("wrote", out)
 
+# ---------- Chinese page: /zh/ (same page, starts in Chinese) ----------
+import os
+ZH_TITLE = "香港田徑 – 香港長青田徑及短跑賽事日曆 | HKMTFA"
+ZH_DESC = "HKMTFA：免費的香港長青田徑及短跑賽事日曆，為35歲或以上運動員而設——60米、100米、200米、400米等。收錄田總、康文署、WSE 田徑公開賽、亞洲長青、世界長青田徑（WMA）等賽事，可建立個人賽程及加入 Google 日曆。"
+HREFLANG = ('<link rel="alternate" hreflang="en" href="' + SITE + '">\n<link rel="alternate" hreflang="zh-Hant" href="' + SITE + 'zh/">\n'
+            '<link rel="alternate" hreflang="x-default" href="' + SITE + '">\n')
+s = re.sub(r'(href|src)="(favicon\.ico|apple-touch-icon\.png|privacy\.html)"', r'\1="/\2"', s)
+s = s.replace('<link rel="canonical"', HREFLANG + '<link rel="canonical"', 1)
+open(out, "w", encoding="utf-8").write(s)
+z = s
+def zrep(a, b, regex=False):
+    global z
+    if regex: z, n = re.subn(a, b, z, count=1)
+    else: n = z.count(a); z = z.replace(a, b, 1)
+    assert n >= 1, "zh: not found " + a[:60]
+zrep('<html lang="en">', '<html lang="zh-Hant-HK">')
+zrep(r'<title>[^<]*</title>', '<title>' + ZH_TITLE + '</title>', True)
+zrep(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + ZH_DESC + '">', True)
+zrep(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + ZH_DESC + '">', True)
+zrep(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + ZH_TITLE + '">', True)
+zrep('<meta property="og:locale" content="en_HK">\n<meta property="og:locale:alternate" content="zh_HK">',
+     '<meta property="og:locale" content="zh_HK">\n<meta property="og:locale:alternate" content="en_HK">')
+zrep('<meta property="og:url" content="' + SITE + '">', '<meta property="og:url" content="' + SITE + 'zh/">')
+zrep('<link rel="canonical" href="' + SITE + '">', '<link rel="canonical" href="' + SITE + 'zh/">')
+zrep(r'let LANG = "en";\ntry\{[^\n]*\}catch\(e\)\{\}', 'let LANG = "zh";', True)   # always opens in Chinese
+zrep(': ttl.dataset.en; }', ': ' + json.dumps(re.sub("&amp;", "&", TITLE)) + '; }')
+assert not re.search(BLOCKED, z, re.I)
+os.makedirs(os.path.join(os.path.dirname(os.path.abspath(out)), "zh"), exist_ok=True)
+open(os.path.join(os.path.dirname(os.path.abspath(out)), "zh", "index.html"), "w", encoding="utf-8").write(z)
+print("wrote zh/index.html")
+
 import os
 d = os.path.dirname(os.path.abspath(out))
 open(os.path.join(d, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: " + SITE + "sitemap.xml\n")
 open(os.path.join(d, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   '  <url><loc>' + SITE + '</loc><lastmod>' + TODAY + '</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n'
+  '  <url><loc>' + SITE + 'zh/</loc><lastmod>' + TODAY + '</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>\n'
   '  <url><loc>' + SITE + 'privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>\n</urlset>\n')
