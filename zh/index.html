@@ -522,7 +522,7 @@ function renderNews(){
   const el=document.getElementById("news"); if(!el) return;
   const zh=ZHMODE(), M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const fd=d=>{const [y,m,dd]=d.split("-").map(Number); return zh?`${m}月${dd}日`:`${dd} ${M[m-1]}`;};
-  el.innerHTML=`<b>${zh?"最新加入":"New additions"}</b><ul>`+NEWS.slice(0,3).map(n=>`<li><span>${fd(n.d)}</span>${esc(zh?n.zh:n.en)}</li>`).join("")+`</ul>`;
+  el.innerHTML=`<b>${zh?"最新加入":"New additions"}</b><ul>`+NEWS.slice(0,3).map(n=>`<li>${esc(zh?n.zh:n.en)}</li>`).join("")+`</ul>`;
 }
 const SHARE_TXT = {en:"I found a site that lists Masters Track and Field events in Hong Kong and overseas. See https://www.hkmtfa.com",
   zh:"我發現了一個網站，列出香港及海外的長青田徑賽事。請看 https://www.hkmtfa.com"};
