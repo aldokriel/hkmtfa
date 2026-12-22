@@ -110,6 +110,7 @@ ORGS = {"wse": {"name": "WSE Athletics Open", "url": "https://www.wse.run"},
         "hkaaa": {"name": "Hong Kong, China Association of Athletics Affiliates (HKAAA)", "url": "https://hkaaa.com"},
         "wma": {"name": "World Masters Athletics", "url": "https://world-masters-athletics.org"},
         "tw": {"name": "Chinese Taipei Masters Athletics Association", "url": "https://www.facebook.com/share/1dB714wmik/"}}
+ORG_BY_ID = {"amac-2027": {"name": "Masters Athletics Federation of India, for Asia Masters Athletics (AMA)", "url": "https://mmaa.org.my/pdf/2027/24th-amac-1st-circular.pdf"}}
 shorts = dict(re.findall(r'"([\w-]+)":\["[^"]*","([^"]*)"\]', re.search(r'const SHORT = \{(.*?)\};', s, re.S).group(1)))
 def field_short(rid): return shorts.get(rid)
 dls = {}
@@ -128,7 +129,7 @@ for line in re.findall(r'^ \{id:"[^\n]*', s, re.M):
           "location": {"@type": "Place", "name": loc, "address": loc}}
     if links.get(rid): ev["url"] = links[rid]
     # optional fields Google asks for (organizer, image, description, offers, performer)
-    org = ORGS.get(g) or {"name": (field_short(rid) or nme), "url": links.get(rid) or SITE}
+    org = ORG_BY_ID.get(rid) or ORGS.get(g) or {"name": (field_short(rid) or nme), "url": links.get(rid) or SITE}
     ev["organizer"] = {"@type": "Organization", **org}
     ev["image"] = [SITE + "event-1x1.png", SITE + "event-4x3.png", SITE + "event-16x9.png"]
     ev["description"] = (f"{name}: track & field meet in {loc}, {d}" + (f" to {ends[rid]}" if rid in ends else "") +
