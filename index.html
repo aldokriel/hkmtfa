@@ -152,7 +152,8 @@ tr.grp .dot{display:inline-block;margin-right:8px;vertical-align:0}
 .tl-weeks div b{display:block;color:var(--ink);font-size:11px;font-weight:600}
 .tl-weeks div.cur{background:#fffbeb}
 .tl-body{position:relative;display:grid;grid-template-columns:repeat(6,1fr)}
-.tl-body .col{border-left:1px solid #f0f1f3}
+.tl-body .col{border-left:1px solid #f0f1f3;position:relative}
+.tl-body .col .we{position:absolute;top:0;bottom:0;width:0;border-left:1px dotted #c4c8cf;pointer-events:none}
 .tl-body .col.cur{background:#fffbeb}
 .tl-lanes{position:absolute;inset:0;padding:8px 0}
 .tl-bar{position:absolute;height:16px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap;overflow:visible;color:var(--ink);cursor:default;box-sizing:border-box;min-width:8px;margin-top:18px}
@@ -645,10 +646,10 @@ function renderTimeline(){
     const left = a/span*100, width = (b-a)/span*100;
     const f = fmtDate(e.r);
     const tip = `${esc(rName(e.r))}<br>${f.top} (${f.dow})<br>${esc(rVenue(e.r))}<br>${seriesName(e.r.g)} · ${stLabel(e.s,LABEL_OF[e.s])}`;
-    const name = ZHMODE() ? (e.r.g==="lcsd"||e.r.g==="wse" ? seriesName(e.r.g)+" "+rNameShort(e.r) : rNameShort(e.r)) : (e.r.g==="lcsd"? "LCSD "+e.r.n : e.r.g==="wse" ? "WSE "+e.r.n : e.r.n);
+    const name = ZHMODE() ? (e.r.g==="lcsd"||e.r.g==="wse" ? seriesName(e.r.g)+" "+rNameShort(e.r) : rNameShort(e.r)) : (e.r.g==="lcsd"? "LCSD "+e.r.n : e.r.g==="wse" && !/^WSE/.test(e.r.n) ? "WSE "+e.r.n : e.r.n);
     bars += `<div class="tl-bar ${e.s}${left+width/2>55?" flip":""}" style="left:${left}%;width:${width}%;top:${8+i*LANE}px" data-tip="${tip.replace(/"/g,"&quot;")}"><span class="lbl">${esc(name)} · ${ZHMODE()?zhDate(e.a):ddmmm(e.a)}</span></div>`;
   });
-  let cols = ""; for(let w=0; w<WEEKS; w++) cols += `<div class="col ${w===curWk?"cur":""}"></div>`;
+  let cols = ""; for(let w=0; w<WEEKS; w++) cols += `<div class="col ${w===curWk?"cur":""}"><i class="we" style="left:${5/7*100}%"></i><i class="we" style="left:${6/7*100}%"></i></div>`;
   const tPos = (today - start)/DAY + 0.5;
   const todayLine = (tPos>=0 && tPos<=span) ? `<div class="tl-today" style="left:${tPos/span*100}%"><span>${L("Today","今天")}</span></div>` : "";
   document.getElementById("tlGrid").innerHTML = head + `<div class="tl-body" style="height:${h}px">${cols}<div class="tl-lanes">${bars}</div>${todayLine}</div>` + (evs.length?"":`<div class="tl-empty">${L("No races marked Entered, Pending or Considering in these 6 weeks.","這 6 週內沒有標記為已報名、待定或考慮中的比賽。")}</div>`);
