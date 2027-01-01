@@ -110,7 +110,7 @@ ORGS = {"wse": {"name": "WSE Athletics Open", "url": "https://www.wse.run"},
         "hkaaa": {"name": "Hong Kong, China Association of Athletics Affiliates (HKAAA)", "url": "https://hkaaa.com"},
         "wma": {"name": "World Masters Athletics", "url": "https://world-masters-athletics.org"},
         "tw": {"name": "Chinese Taipei Masters Athletics Association", "url": "https://www.facebook.com/share/1dB714wmik/"}}
-ORG_BY_ID = {"amac-2027": {"name": "Masters Athletics Federation of India, for Asia Masters Athletics (AMA)", "url": "https://mmaa.org.my/pdf/2027/24th-amac-1st-circular.pdf"}}
+ORG_BY_ID = {"mafi-nationals-2027": {"name": "Masters Athletics Federation of India (MAFI)", "url": "https://hkmtfa.com/"}, "amac-2027": {"name": "Masters Athletics Federation of India, for Asia Masters Athletics (AMA)", "url": "https://mmaa.org.my/pdf/2027/24th-amac-1st-circular.pdf"}}
 shorts = dict(re.findall(r'"([\w-]+)":\["[^"]*","([^"]*)"\]', re.search(r'const SHORT = \{(.*?)\};', s, re.S).group(1)))
 def field_short(rid): return shorts.get(rid)
 dls = {}
